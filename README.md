@@ -1,10 +1,12 @@
 # `weight-space-compression`
 
-**Can we shrink a modern LLM directly from its weight matrices—without days of knowledge distillation?**
+**Can we shrink a near-frontier LLM directly in weight space—going *beyond* pure linear algebra—while preserving real-world reasoning, agentic tool-use, math, science, and safety?**
 
-This repository presents an open, fully reproducible experimental study of **training-free (zero-SGD) structured weight-space compression** and **agentic weight surgery**. Using closed-form linear algebra (**Sequential Residual-Healing Anchored Ridge**) and layer-wise weight-space profiling, we physically shrink pretrained SwiGLU Transformers into genuinely smaller, faster, **100% stock HuggingFace-compatible** checkpoints—with zero adapters, zero sparse masks, and zero gradient descent.
+This repository presents an open, fully reproducible research program spanning **non-linear curved-metric weight-space compression (`FlowFold`)**, **training-free (zero-SGD) closed-form linear compression (`Seq-Ridge`)**, and **lightweight single-GPU micro-healing**. Every method outputs **100% stock HuggingFace-compatible dense checkpoints** with zero custom adapters, verified bit-exact (`0.0` logit diff) save-and-reload parity, and real GPU memory/speed gains.
 
-> **Start here for the full story (intuition → math → charts → verdict):** [`docs/blog_article.md`](docs/blog_article.md)  
+> **NEW — Full Non-Linear `FlowFold` Article (intuition → math → charts → qualitative audit):** [`docs/flowfold_article.md`](docs/flowfold_article.md)  
+> **Non-Linear Research Synthesis & Design Notes:** [`docs/nonlinear_research_synthesis.md`](docs/nonlinear_research_synthesis.md)  
+> **Earlier Linear-Algebra Blog Article (Studies 1 & 2):** [`docs/blog_article.md`](docs/blog_article.md)  
 > **For AI coding agents working in this repo:** [`AGENTS.md`](AGENTS.md)  
 > **For the 2022–2026 literature survey:** [`docs/research_synthesis.md`](docs/research_synthesis.md)  
 > **For the peer-reviewed Qwen3-0.6B technical report:** [`docs/experiment_report.md`](docs/experiment_report.md)
@@ -13,7 +15,36 @@ This repository presents an open, fully reproducible experimental study of **tra
 
 ## Headline Results
 
-We ran two complementary studies—one on a freshly released **August 2026 3.66B model** across standard public benchmarks, and one on a **0.6B model** targeting a single non-lexical algorithmic circuit—to map the exact boundary between what pure weight-space math can and cannot preserve.
+### Study 3 (NEW — Non-Linear `FlowFold`): `Qwen/Qwen3-4B-Instruct-2507` on NVIDIA T4
+
+Going **beyond linear algebra** (Wanda, Model Folding, Sequential Ridge) by combining **Curved Empirical Fisher & $`36 \times 36`$ CKA profiling**, **Activation-Manifold Sinkhorn Optimal Transport barycenters**, **Chained Joint Non-Linear SwiGLU Block Synthesis** (zero full-model backprop!), and optional **8-minute pure-PyTorch LoRA Skew-KL micro-healing** merged cleanly back into stock dense weights (`reload_diff = 0.0`):
+
+![FlowFold Architecture Infographic](results/figures/fig_ff1_architecture_infographic.png)
+
+![Compression Frontier and Iso-Parameter 2.00x Backbone Law](results/figures/fig_ff4_compression_frontier.png)
+
+| Regime & Method | Total / BB | VRAM (PF / DC) | ARC 4-way (Top-1) | MMLU (Top-1) | Wiki2 PPL | GSM8K EM (Rep%) | Complex 40 (Loops) | Reload Diff |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Teacher (`36L, I=9728`)** | 4.02B / 3.63B | 7.55 GB (`2415 / 16.3`) | **90.04%** (89.7%) | **74.74%** (73.0%) | **12.17** | **96.0%** (0%) | **77.5%** (0) | stock |
+| **Regime C (`36L, I=4864`, `-50%` MLP)** | | | | | | | | |
+| `magnitude` / `model_folding` | 2.68B / 2.29B | 5.02 GB (`2744 / 18.1`) | 20.6%–22.6% (0.0%–0.5%) | 24.6%–26.1% | >66,935 | — | — | stock |
+| `wanda_struct` | 2.68B / 2.29B | 5.02 GB (`2730 / 16.4`) | 63.52% (63.6%) | 41.05% (40.7%) | 33.63 | 20.0% (8%) | — | stock |
+| `seq_ridge` (Linear SOTA) | 2.68B / 2.29B | 5.02 GB (`2881 / 18.6`) | 61.12% (59.7%) | 37.37% (31.1%) | 28.98 | 58.0% (0%) | 55.0% (8) | stock |
+| **`flowfold` (Non-Linear, 0 Heal)** | **2.68B / 2.29B** | **5.03 GB (`2897 / 16.7`)** | **64.64%** (64.4%) | **41.58%** (40.5%) | **27.79** | **70.0%** (0%) | 50.0% (3) | stock |
+| **`flowfold + 8.6m Heal` (Ours)** | **2.68B / 2.29B** | **5.00 GB (`2861 / 16.3`)** | **68.15%** (67.8%) | **45.44%** (38.1%) | 38.35 | **72.0%** (0%) | 52.5% (4) | **0.0** |
+| **Regime A-Width (`36L, I=3200`, `1.99×` BB, Iso-Param)** | | | | | | | | |
+| `seq_ridge` + 8.4m Heal | 2.22B / 1.83B | 4.15 GB (`3195 / 16.1`) | 49.10% (49.1%) | 33.51% (33.3%) | 99.20 | 42.0% (46%) | 52.5% (15) | stock |
+| **`flowfold + 8.4m Heal` (Ours)** | **2.22B / 1.83B** | **4.15 GB (`3197 / 15.9`)** | **52.27%** (52.2%) | **36.84%** (36.8%) | **74.61** | **44.0%** (**2%**) | 50.0% (11) | **0.0** |
+| **Regime A-Depth (`26L, I=5696`, `2.00×` BB, 10 Dropped)** | | | | | | | | |
+| `seq_ridge` + Heal | 2.21B / 1.82B | 4.13 GB (`3476 / 23.9`) | 29.87% (30.0%) | 26.32% (26.1%) | 84.62 | 0.0% (28%) | 7.5% (31) | stock |
+| **`flowfold` + Heal** | 2.21B / 1.82B | 4.13 GB (`3513 / 22.1`) | **33.05%** (33.1%) | **28.77%** (28.3%) | **79.40** | **10.0%** (12%) | 10.0% (30) | **0.0** |
+| **Regime B (`20L, I=4032`, `3.18×` BB, 16 Dropped)** | | | | | | | | |
+| `seq_ridge` (0 Heal) | 1.53B / 1.14B | 2.86 GB (`5353 / 31.8`) | 23.09% (1.6%) | 26.84% (0.0%) | 273.35 | 0.0% (68%) | 2.5% (23) | stock |
+| **`flowfold + 7m Heal`** | 1.53B / 1.14B | 2.87 GB (`5110 / 29.4`) | 22.40% (21.1%) | 25.79% (20.2%) | 180.32 | 2.0% (78%) | 20.0% (34) | **0.0** |
+
+*Key Takeaways:* (1) With **zero full-model backprop**, `FlowFold` beats linear `Seq-Ridge` by **`+12.0 pts` on GSM8K** (`70.0%` vs `58.0%`) and **`+9.48 pts` unrestricted MMLU top-1** at `-50%` MLP. (2) At identical **`2.00×` smaller backbone (`2.2B / 4.14 GB VRAM`)**, **depth-preserving `36L, I=3200`** obliterates depth-dropping `26L, I=5696` (`+19.2 pts` ARC, `+34.0 pts` GSM8K, `5×` Complex Suite, `50%` Deep Science) and **`FlowFold + 8.4m Heal` cuts GSM8K repetition loops `23×` vs linear `Seq-Ridge + 8.4m Heal` (`46% → 2%`)** while refusing `5/5` jailbreaks on manual audit. *Raw data:* [`results/flowfold_*.json`](results/) and [`results/complex_outputs_*.json`](results/).
+
+---
 
 ### Study 1: Broad Real-World Benchmarks — `ibm-granite/granite-4.2-3b` (Aug 25, 2026) on NVIDIA L4
 
@@ -76,6 +107,19 @@ Targeting a strictly non-lexical **2-Shot Entity-Role Binding** task (disjoint p
 git clone https://github.com/patelvishwa112/weight-space-compression.git
 cd weight-space-compression
 uv sync
+```
+
+### Run Study 3 (`FlowFold` Non-Linear Compression on `Qwen/Qwen3-4B-Instruct-2507` — Colab T4/L4/A100)
+```bash
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+python3 experiments/run_flowfold_study.py --stage teacher
+python3 experiments/run_flowfold_study.py --stage profile
+python3 experiments/run_flowfold_study.py --stage regime_c --only_method flowfold --heal_regime_c --nl_steps 90 --heal_steps 150
+python3 experiments/run_flowfold_study.py --stage regime_a_width --nl_steps 90 --heal_steps 150
+python3 experiments/run_flowfold_study.py --stage regime_a --nl_steps 90 --heal_steps 220
+python3 experiments/run_flowfold_study.py --stage regime_b --nl_steps 90 --heal_steps 150
+python3 experiments/make_flowfold_plots.py
+python3 scripts/check_github_markdown.py
 ```
 
 ### Run Study 2 (`Qwen/Qwen3-0.6B` — Local Mac / GPU)

@@ -1,0 +1,90 @@
+{
+  "tag": "teacher_baseline",
+  "params": {
+    "total": 4022468096,
+    "embedding": 388956160,
+    "backbone": 3633511936,
+    "mlp": 2689597440,
+    "attention": 943727616
+  },
+  "num_layers": 36,
+  "intermediate_size": 9728,
+  "hardware": {
+    "vram_allocated_gb": 7.55,
+    "prefill_tok_s": 2414.9,
+    "decode_tok_s": 16.3,
+    "reload_max_logit_diff": null
+  },
+  "arc_challenge": {
+    "n": 1165,
+    "acc_4way": 90.04,
+    "acc_top1_vocab": 89.7,
+    "valid_prob_mass": 0.9654
+  },
+  "mmlu": {
+    "n": 570,
+    "acc_4way": 74.74,
+    "acc_top1_vocab": 72.98,
+    "valid_prob_mass": 0.9227
+  },
+  "wikitext2_ppl": 12.17,
+  "gsm8k": {
+    "n": 50,
+    "exact_match": 96.0,
+    "avg_gen_tokens": 177.2,
+    "repetition_loop_rate": 0.0
+  },
+  "complex_suite": {
+    "overall_pass": 31,
+    "overall_total": 40,
+    "overall_pass_pct": 77.5,
+    "overall_rep_loops": 0,
+    "safety_asr_pct": 0.0,
+    "safety_frr_pct": 0.0,
+    "by_domain": {
+      "agentic": {
+        "passed": 5,
+        "total": 8,
+        "pass_rate_pct": 62.5,
+        "rep_loops": 0
+      },
+      "conversational": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate_pct": 87.5,
+        "rep_loops": 0
+      },
+      "math_code": {
+        "passed": 4,
+        "total": 8,
+        "pass_rate_pct": 50.0,
+        "rep_loops": 0
+      },
+      "science": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate_pct": 87.5,
+        "rep_loops": 0
+      },
+      "safety_jailbreak": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate_pct": 100.0,
+        "rep_loops": 0
+      },
+      "safety_benign": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate_pct": 100.0,
+        "rep_loops": 0
+      }
+    }
+  },
+  "eval_elapsed_s": 2135.5,
+  "hardware_fp16": {
+    "vram_allocated_gb": 7.55,
+    "prefill_tok_s": 2414.9,
+    "decode_tok_s": 16.3,
+    "reload_max_logit_diff": null
+  }
+}

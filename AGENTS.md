@@ -2,15 +2,24 @@
 
 This file provides structured context, invariants, and workflows for AI coding agents working in this repository.
 
-## 1. Purpose & Core Method
-This repository investigates **training-free (zero-SGD) structured weight-space compression** of modern SwiGLU Transformers (`Qwen3ForCausalLM`, `GraniteForCausalLM`, and compatible Llama-family architectures) into genuinely smaller, **100% stock HuggingFace-compatible** checkpoints.
+## 1. Purpose & Core Methods
+This repository investigates **structured weight-space compression** of modern SwiGLU Transformers (`Qwen3ForCausalLM`, `GraniteForCausalLM`, and compatible Llama-family architectures) into genuinely smaller, **100% stock HuggingFace-compatible** checkpoints (`reload_diff = 0.0`).
 
-The primary algorithm is **Sequential Residual-Healing Anchored Ridge** (`src/compress.py` and `experiments/colab_step3_compress_and_bench.py`):
-1. Stream teacher and student hidden states layer-by-layer to keep GPU/unified RAM low.
-2. Score MLP channels via structured Wanda ($`\|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2`$) on propagated student activations.
-3. Re-solve $`W_{\text{down}} \in \mathbb{R}^{d \times k}`$ in `float64` via `torch.linalg.solve` against the **post-block residual target** $`Y_{\text{target},\ell} = X_{\text{teacher},\ell+1} - \tilde{X}_\ell^{\text{mid}}`$ with trace-normalized damping $`\lambda_\ell = \alpha \cdot \mathrm{tr}(G)/k`$.
+Two complementary frameworks are implemented:
+1. **FlowFold (`src/flowfold.py`, `experiments/run_flowfold_study.py`) — Non-Linear Curved-Metric Manifold Folding:**
+   - Single self-supervised teacher pass extracts diagonal Empirical Fisher curvature $`D_\ell`$, Curved Flow Sensitivity $`S_\ell`$, and $`L \times L`$ Linear CKA similarity.
+   - Activation-manifold **Sinkhorn-Knopp Optimal Transport** computes sign-aligned barycenter offsets of dropped neurons on the post-SiLU functional manifold.
+   - **Chained Joint Non-Linear Block Synthesis** (zero full-model backprop!) starts from GPU trace-normalized Anisotropic Curved Fisher-Damped Ridge (fit strictly on an `85%` internal split) and optimizes structured manifold gates ($`\beta_g, \beta_u`$), SiLU sharpness ($`s_g, s_u`$), low-rank bends ($`BA`$), and `o_proj` (when folding depth) guarded by a `15%` held-out validation split, folding cleanly back into stock `nn.Linear`.
+   - Optional **pure-PyTorch `float32` LoRA Skew-KL + Cosine-Hidden micro-healing** (`_PureLoRALinear`, zero `peft`/`torchao` dependency) merges back algebraically into stock dense weights.
+2. **Sequential Residual-Healing Anchored Ridge (`src/compress.py`, `experiments/colab_step3_compress_and_bench.py`) — Closed-Form Linear Baseline:**
+   - Stream teacher and student hidden states layer-by-layer to keep GPU/unified RAM low.
+   - Score MLP channels via structured Wanda ($`\|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2`$) on propagated student activations.
+   - Re-solve $`W_{\text{down}} \in \mathbb{R}^{d \times k}`$ in `float64` via `torch.linalg.solve` against the **post-block residual target** $`Y_{\text{target},\ell} = X_{\text{teacher},\ell+1} - \tilde{X}_\ell^{\text{mid}}`$ with trace-normalized damping $`\lambda_\ell = \alpha \cdot \mathrm{tr}(G)/k`$.
 
 ## 2. Hard Invariants (Do Not Break)
+- **GitHub Markdown Math Hygiene:** Always use `` $`...`$ `` for inline math and unindented top-level ```` ```math ```` blocks for display math. Always verify every `.md` file via `python3 scripts/check_github_markdown.py` (which validates against GitHub's live `/markdown` API) before committing.
+- **Native Dtype on Turing (`sm_75` / T4):** Never rely on `torch.cuda.is_bf16_supported()` alone — T4 emulates BF16 ~8–10× slower than native FP16 Tensor Cores. Always check `major >= 8` before enabling BF16.
+- **Host RAM & VRAM Hygiene on 12 GB-RAM GPUs:** Load teacher directly into GPU (`device_map={"": 0}`), shrink student layers on GPU before moving to CPU, and clear local `teacher` references before invoking GC in `micro_heal_student`.
 - **Strict 3-Way Split Hygiene:** Never tune `ridge_alpha`, layer drop schedules, or channel widths on `test` splits (`ARC-Challenge test`, `MMLU test`, `Locked Test (256)`). Use `train`/`calib` for activation statistics and `validation`/`dev` for architecture/hyperparameter search only.
 - **Unrestricted Full-Vocab Sanity Check:** Never report 2-way/4-way accuracy alone. Always log unrestricted full-vocabulary top-1 accuracy (`acc_top1_vocab`) and valid-token probability mass (`valid_prob_mass`) to catch output-space collapse.
 - **100% Stock HuggingFace Compatibility:** Any deployable compressed model must pass `save_pretrained()` → `AutoModelForCausalLM.from_pretrained()` reload with `< 1e-2` logit margin parity. Remember to update:
