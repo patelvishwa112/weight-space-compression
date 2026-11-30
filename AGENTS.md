@@ -7,8 +7,8 @@ This repository investigates **training-free (zero-SGD) structured weight-space 
 
 The primary algorithm is **Sequential Residual-Healing Anchored Ridge** (`src/compress.py` and `experiments/colab_step3_compress_and_bench.py`):
 1. Stream teacher and student hidden states layer-by-layer to keep GPU/unified RAM low.
-2. Score MLP channels via structured Wanda ($\|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2$) on propagated student activations.
-3. Re-solve $W_{\text{down}} \in \mathbb{R}^{d \times k}$ in `float64` via `torch.linalg.solve` against the **post-block residual target** $Y_{\text{target},\ell} = X_{\text{teacher},\ell+1} - \tilde{X}_\ell^{\text{mid}}$ with trace-normalized damping $\lambda_\ell = \alpha \cdot \mathrm{tr}(G)/k$.
+2. Score MLP channels via structured Wanda ($`\|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2`$) on propagated student activations.
+3. Re-solve $`W_{\text{down}} \in \mathbb{R}^{d \times k}`$ in `float64` via `torch.linalg.solve` against the **post-block residual target** $`Y_{\text{target},\ell} = X_{\text{teacher},\ell+1} - \tilde{X}_\ell^{\text{mid}}`$ with trace-normalized damping $`\lambda_\ell = \alpha \cdot \mathrm{tr}(G)/k`$.
 
 ## 2. Hard Invariants (Do Not Break)
 - **Strict 3-Way Split Hygiene:** Never tune `ridge_alpha`, layer drop schedules, or channel widths on `test` splits (`ARC-Challenge test`, `MMLU test`, `Locked Test (256)`). Use `train`/`calib` for activation statistics and `validation`/`dev` for architecture/hyperparameter search only.
@@ -18,7 +18,7 @@ The primary algorithm is **Sequential Residual-Healing Anchored Ridge** (`src/co
   - `config.num_hidden_layers`
   - `config.layer_types` (sliced to `kept_layers` if present)
   - `layer.self_attn.layer_idx = new_idx` (for KV-cache indexing during `generate()`).
-- **Numerical Precision:** Always accumulate the Gram matrix $G = \tilde{H}_S^\top \tilde{H}_S$ and solve `torch.linalg.solve` in `float64` (on CPU for Apple MPS, which lacks `float64`; on CUDA/CPU for NVIDIA GPUs—note Ada/L4 GPUs throttle FP64, so CPU `float64` or CUDA `float32` is ~10× faster than L4 CUDA `float64`).
+- **Numerical Precision:** Always accumulate the Gram matrix $`G = \tilde{H}_S^\top \tilde{H}_S`$ and solve `torch.linalg.solve` in `float64` (on CPU for Apple MPS, which lacks `float64`; on CUDA/CPU for NVIDIA GPUs—note Ada/L4 GPUs throttle FP64, so CPU `float64` or CUDA `float32` is ~10× faster than L4 CUDA `float64`).
 - **Padding Hygiene:** Use `padding_side="left"` whenever slicing final-token logits (evaluation and LoRA KL distillation) so pad tokens are never evaluated or distilled.
 
 ## 3. Repository Map

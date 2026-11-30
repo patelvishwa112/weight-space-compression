@@ -17,22 +17,36 @@ We investigate whether expensive multi-hour/multi-day knowledge distillation can
 ## 1. Method: Residual-Healing Sequential Anchored Ridge + Agentic Depth/Width Surgery
 
 ### 1.1 Mathematical Formulation
-For each kept Qwen3 SwiGLU layer $\ell$, given surviving (or folded) channel subset $S$ of size $k < d_{\text{ff}}$ and student post-attention residual state $\tilde{X}_\ell^{\text{mid}}$ on all valid calibration tokens ($N_{\text{tokens}} \approx 8{,}500 > 2k$, ensuring a well-conditioned Gram matrix):
-$$\tilde{H}_S = \mathrm{SiLU}\!\left(W_{\text{gate}, S}\,\mathrm{RMSNorm}(\tilde{X}_\ell^{\text{mid}})\right) \odot \left(W_{\text{up}, S}\,\mathrm{RMSNorm}(\tilde{X}_\ell^{\text{mid}})\right)$$
+For each kept Qwen3 SwiGLU layer $`\ell`$, given surviving (or folded) channel subset $`S`$ of size $`k < d_{\text{ff}}`$ and student post-attention residual state $`\tilde{X}_\ell^{\text{mid}}`$ on all valid calibration tokens ($`N_{\text{tokens}} \approx 8{,}500 > 2k`$, ensuring a well-conditioned Gram matrix):
+
+```math
+\tilde{H}_S = \mathrm{SiLU}\!\left(W_{\text{gate}, S}\,\mathrm{RMSNorm}(\tilde{X}_\ell^{\text{mid}})\right) \odot \left(W_{\text{up}, S}\,\mathrm{RMSNorm}(\tilde{X}_\ell^{\text{mid}})\right)
+```
+
 Instead of matching isolated teacher MLP outputs, we match the **post-block residual target**:
-$$Y_{\text{target}, \ell} = X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}$$
-and solve the **anchored ridge problem** in **float64 on CPU** via `torch.linalg.solve` with scale-invariant trace-normalized regularization $\lambda_\ell = \alpha \cdot \frac{\mathrm{tr}(\tilde{H}_S^\top \tilde{H}_S)}{k}$:
-$$\widehat{W}_{\text{down}} = \arg\min_{W \in \mathbb{R}^{d \times k}} \left\| W \tilde{H}_S^\top - Y_{\text{target}, \ell}^\top \right\|_F^2 + \lambda_\ell \left\| W - W_{\text{down}, S} \right\|_F^2$$
-$$\widehat{W}_{\text{down}} = \left( Y_{\text{target}, \ell}^\top \tilde{H}_S + \lambda_\ell W_{\text{down}, S} \right) \left( \tilde{H}_S^\top \tilde{H}_S + \lambda_\ell I_k \right)^{-1}$$
+
+```math
+Y_{\text{target}, \ell} = X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}
+```
+
+and solve the **anchored ridge problem** in **float64 on CPU** via `torch.linalg.solve` with scale-invariant trace-normalized regularization $`\lambda_\ell = \alpha \cdot \frac{\mathrm{tr}(\tilde{H}_S^\top \tilde{H}_S)}{k}`$:
+
+```math
+\widehat{W}_{\text{down}} = \arg\min_{W \in \mathbb{R}^{d \times k}} \left\| W \tilde{H}_S^\top - Y_{\text{target}, \ell}^\top \right\|_F^2 + \lambda_\ell \left\| W - W_{\text{down}, S} \right\|_F^2
+```
+
+```math
+\widehat{W}_{\text{down}} = \left( Y_{\text{target}, \ell}^\top \tilde{H}_S + \lambda_\ell W_{\text{down}, S} \right) \left( \tilde{H}_S^\top \tilde{H}_S + \lambda_\ell I_k \right)^{-1}
+```
 
 Key properties:
 - **Zero SGD / zero backprop**, **zero extra parameters or adapters**, **100% stock `Qwen3ForCausalLM`** (verified via `save_pretrained` and `AutoModelForCausalLM.from_pretrained`, slicing `config.layer_types` and re-indexing `self_attn.layer_idx`).
-- **Simultaneous upstream + dropped-layer healing:** When layer $\ell-1$ is dropped during depth pruning, $X_{\text{student}}$ skips $\ell-1$, so layer $\ell$'s residual target $X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}$ automatically absorbs the dropped layer's representation delta in closed form.
+- **Simultaneous upstream + dropped-layer healing:** When layer $`\ell-1`$ is dropped during depth pruning, $`X_{\text{student}}`$ skips $`\ell-1`$, so layer $`\ell`$'s residual target $`X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}`$ automatically absorbs the dropped layer's representation delta in closed form.
 
 ### 1.2 Experimental Hygiene
 - **Strict 3-way disjoint splits** (`src/tasks.py`): `Calib (128)`, `Dev (128)`, `Locked Test (256)` use strictly disjoint person names AND strictly disjoint occupation vocabularies, with reserved few-shot names (`Tom`, `Sam`, `Lisa`, `Amy`) that never appear in any split.
-- **No 2-way metric trap:** Every model is scored on **unrestricted 151,936-token vocabulary top-1 accuracy** (`acc_top1_vocab`) and **valid-token probability mass** $P(\text{correct}) + P(\text{wrong})$, plus 2-way accuracy, logit margin, orthogonal Control Capitals (`n=41`), General English PPL (`n=16`), and real M1 MPS **batched prefill** throughput (`batch_size=8`, `tok/s`).
-- **Dev-only hyperparameter & architecture selection:** Trace-normalized $\alpha$ was tuned on `Dev` at `k=922` (`0.005 → 0.992`, `0.02 → 0.992`, `0.05 → 1.000 [mgn 7.76]`, `0.15 → 1.000 [mgn 7.91]`, selecting `alpha=0.15`). All layer profiling and greedy layer-drop search touched `Calib` and `Dev` only.
+- **No 2-way metric trap:** Every model is scored on **unrestricted 151,936-token vocabulary top-1 accuracy** (`acc_top1_vocab`) and **valid-token probability mass** $`P(\text{correct}) + P(\text{wrong})`$, plus 2-way accuracy, logit margin, orthogonal Control Capitals (`n=41`), General English PPL (`n=16`), and real M1 MPS **batched prefill** throughput (`batch_size=8`, `tok/s`).
+- **Dev-only hyperparameter & architecture selection:** Trace-normalized $`\alpha`$ was tuned on `Dev` at `k=922` (`0.005 → 0.992`, `0.02 → 0.992`, `0.05 → 1.000 [mgn 7.76]`, `0.15 → 1.000 [mgn 7.91]`, selecting `alpha=0.15`). All layer profiling and greedy layer-drop search touched `Calib` and `Dev` only.
 
 ---
 
@@ -74,7 +88,7 @@ Key properties:
 | **`seq_ridge + 60s LoRA KD` (Hybrid)** | **93.2s** | **15** | **100.0%** | **0.996** | **+7.58** | 3,972 |
 
 **Why did `neuron_fold` fail on SwiGLU while `seq_ridge` excelled?**
-In SwiGLU, averaging two neurons' `gate` and `up` weights does **not** commute with the bilinear SiLU product: $\mathrm{SiLU}(\frac{w_{g1}+w_{g2}}{2}x)\cdot(\frac{w_{u1}+w_{u2}}{2}x) \neq \frac{1}{2}[\mathrm{SiLU}(w_{g1}x)(w_{u1}x) + \mathrm{SiLU}(w_{g2}x)(w_{u2}x)]$. Without calibration, this nonlinear distortion explodes hidden norms (`ppl > 1e8`). `fold_ridge` recovers substantial 2-way accuracy (`89.5%` at 50%), but keeping exact Wanda-selected SwiGLU channels and solving `W_down` via Residual-Healing Ridge (`seq_ridge`) achieves nearly half the reconstruction error at `alpha=0.15` (`0.061` vs. `0.113`) and `99.6%` top-1.
+In SwiGLU, averaging two neurons' `gate` and `up` weights does **not** commute with the bilinear SiLU product: $`\mathrm{SiLU}(\frac{w_{g1}+w_{g2}}{2}x)\cdot(\frac{w_{u1}+w_{u2}}{2}x) \neq \frac{1}{2}[\mathrm{SiLU}(w_{g1}x)(w_{u1}x) + \mathrm{SiLU}(w_{g2}x)(w_{u2}x)]`$. Without calibration, this nonlinear distortion explodes hidden norms (`ppl > 1e8`). `fold_ridge` recovers substantial 2-way accuracy (`89.5%` at 50%), but keeping exact Wanda-selected SwiGLU channels and solving `W_down` via Residual-Healing Ridge (`seq_ridge`) achieves nearly half the reconstruction error at `alpha=0.15` (`0.061` vs. `0.113`) and `99.6%` top-1.
 
 ---
 

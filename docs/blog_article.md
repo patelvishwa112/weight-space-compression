@@ -156,16 +156,29 @@ Look at that crystal-clear dividing line:
 For practitioners who want to inspect or extend the exact algorithm:
 
 ### 1. Sequential Residual-Healing Anchored Ridge
-In a SwiGLU Transformer (`GraniteForCausalLM`, `Qwen3ForCausalLM`, `LlamaForCausalLM`), layer $\ell$'s MLP computes:
-$$\text{MLP}_\ell(u) = W_{\text{down}} \underbrace{\left(\text{SiLU}(W_{\text{gate}} u) \odot (W_{\text{up}} u)\right)}_{h \in \mathbb{R}^{d_{\text{ff}}}}$$
+In a SwiGLU Transformer (`GraniteForCausalLM`, `Qwen3ForCausalLM`, `LlamaForCausalLM`), layer $`\ell`$'s MLP computes:
 
-1. **Channel Selection (Wanda Structured):** Given calibration post-attention states $\tilde{X}_\ell^{\text{mid}}$ propagated from the *already compressed* layers $0 \dots \ell-1$, score every channel $j \in \{1 \dots d_{\text{ff}}\}$ by $s_j = \|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2$ across all valid non-pad tokens ($N_{\text{tokens}} \ge 2k\text{–}4k$ so the Gram matrix is full rank). Keep the top-$k$ indices $S$.
-2. **Residual-Healing Target:** Rather than matching isolated teacher `MLP(X_teacher)`, define the target for layer $\ell$ as:
-   $$Y_{\text{target}, \ell} = X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}$$
-   This single subtraction lets layer $\ell$'s MLP simultaneously absorb (a) its own dropped neurons, (b) upstream pruning error from layers $0 \dots \ell-1$, and (c) the entire delta of any dropped layers between $\ell-1$ and $\ell$!
-3. **Scale-Invariant Anchored Ridge Solve:** Accumulate $G = \tilde{H}_S^\top \tilde{H}_S \in \mathbb{R}^{k \times k}$ and $C = Y_{\text{target}, \ell}^\top \tilde{H}_S \in \mathbb{R}^{d \times k}$ in `float64`, set $\lambda_\ell = \alpha \cdot \frac{\text{tr}(G)}{k}$ (we used $\alpha = 0.10$ on Granite and $\alpha = 0.15$ on Qwen3), and solve via Cholesky (`torch.linalg.solve`):
-   $$\widehat{W}_{\text{down}} = \left(C + \lambda_\ell W_{\text{down}, S}\right)\left(G + \lambda_\ell I_k\right)^{-1}$$
-   *(Engineering tip from our L4 run: NVIDIA L4/Ada GPUs throttle FP64 to 1/64th speed, making `float64` CUDA solves take ~4 min for 40 layers; running the `k × k` solve in `float64` on CPU or `float32` on CUDA cuts this to **< 30 seconds**!)*
+```math
+\text{MLP}_\ell(u) = W_{\text{down}} \underbrace{\left(\text{SiLU}(W_{\text{gate}} u) \odot (W_{\text{up}} u)\right)}_{h \in \mathbb{R}^{d_{\text{ff}}}}
+```
+
+**Step 1 — Channel Selection (Wanda Structured):** Given calibration post-attention states $`\tilde{X}_\ell^{\text{mid}}`$ propagated from the *already compressed* layers $`0 \dots \ell-1`$, score every channel $`j \in \{1 \dots d_{\text{ff}}\}`$ by $`s_j = \|W_{\text{down}, :, j}\|_2 \cdot \|\tilde{h}_j\|_2`$ across all valid non-pad tokens ($`N_{\text{tokens}} \ge 2k\text{–}4k`$ so the Gram matrix is full rank). Keep the top-$`k`$ indices $`S`$.
+
+**Step 2 — Residual-Healing Target:** Rather than matching isolated teacher `MLP(X_teacher)`, define the target for layer $`\ell`$ as:
+
+```math
+Y_{\text{target}, \ell} = X_{\text{teacher}, \ell+1} - \tilde{X}_\ell^{\text{mid}}
+```
+
+This single subtraction lets layer $`\ell`$'s MLP simultaneously absorb (a) its own dropped neurons, (b) upstream pruning error from layers $`0 \dots \ell-1`$, and (c) the entire delta of any dropped layers between $`\ell-1`$ and $`\ell`$!
+
+**Step 3 — Scale-Invariant Anchored Ridge Solve:** Accumulate $`G = \tilde{H}_S^\top \tilde{H}_S \in \mathbb{R}^{k \times k}`$ and $`C = Y_{\text{target}, \ell}^\top \tilde{H}_S \in \mathbb{R}^{d \times k}`$ in `float64`, set $`\lambda_\ell = \alpha \cdot \frac{\text{tr}(G)}{k}`$ (we used $`\alpha = 0.10`$ on Granite and $`\alpha = 0.15`$ on Qwen3), and solve via Cholesky (`torch.linalg.solve`):
+
+```math
+\widehat{W}_{\text{down}} = \left(C + \lambda_\ell W_{\text{down}, S}\right)\left(G + \lambda_\ell I_k\right)^{-1}
+```
+
+*(Engineering tip from our L4 run: NVIDIA L4/Ada GPUs throttle FP64 to 1/64th speed, making `float64` CUDA solves take ~4 min for 40 layers; running the `k × k` solve in `float64` on CPU or `float32` on CUDA cuts this to **< 30 seconds**!)*
 
 ### 2. Why Stock Compatibility Matters (and How to Keep It)
 To ensure `student.save_pretrained(dir)` reloads cleanly with vanilla `AutoModelForCausalLM.from_pretrained(dir)`:

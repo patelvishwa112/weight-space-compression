@@ -14,11 +14,11 @@ Neural network weights are not arbitrary unstructured vectors; they inhabit a hi
    - **Neural Functional Networks (NFNs)** (Zhou et al., 2023, [arXiv:2302.14040](https://arxiv.org/abs/2302.14040)), **Graph Metanetworks** (Lim et al., 2023, [arXiv:2312.04501](https://arxiv.org/abs/2312.04501)), **Transformer-NFNs** (Tran et al., 2024, [arXiv:2410.04209](https://arxiv.org/abs/2410.04209)), and **SANE** (Schürholt et al., ICML 2024, [arXiv:2406.09997](https://arxiv.org/abs/2406.09997)) treat weights directly as structured data for property prediction and weight generation without running raw data through the model.
 
 2. **Computational Invariance & Activation–Weight Duality:**
-   - **SliceGPT** (Ashkboos et al., ICLR 2024, [arXiv:2401.15024](https://arxiv.org/abs/2401.15024)) proved that in RMSNorm Transformers, rotating the residual stream by any orthogonal matrix $Q$ ($Q^\top Q = I$) and counter-rotating adjacent weight matrices leaves the function invariant: $\mathrm{RMSNorm}(XQ)Q^\top = \mathrm{RMSNorm}(X)$. Choosing $Q$ via PCA of calibration activations aligns weight rows/columns with principal activation variance so minor dimensions can be physically deleted.
+   - **SliceGPT** (Ashkboos et al., ICLR 2024, [arXiv:2401.15024](https://arxiv.org/abs/2401.15024)) proved that in RMSNorm Transformers, rotating the residual stream by any orthogonal matrix $`Q`$ ($`Q^\top Q = I`$) and counter-rotating adjacent weight matrices leaves the function invariant: $`\mathrm{RMSNorm}(XQ)Q^\top = \mathrm{RMSNorm}(X)`$. Choosing $`Q`$ via PCA of calibration activations aligns weight rows/columns with principal activation variance so minor dimensions can be physically deleted.
    - **Low Intrinsic Dimensionality** (Aghajanyan et al., 2020, [arXiv:2012.13255](https://arxiv.org/abs/2012.13255)) and **Superposition** (Elhage et al., 2022, [arXiv:2209.10652](https://arxiv.org/abs/2209.10652)) explain *both* why large models are highly compressible on narrow tasks (low intrinsic task dimension) *and* why aggressive general compression collapses suddenly (polysemantic features interfere once ambient width drops below active feature density).
 
 3. **Projection Geometry: Pruning vs. Folding:**
-   - **Model Folding** (Wang et al., ICLR 2025) and **Cut Less, Fold More** (Saukh et al., ICLR 2026, [arXiv:2602.18116](https://arxiv.org/abs/2602.18116)) unify structured compression as projection geometry: structured pruning is an *axis-aligned projection* (zeroing/dropping neurons), whereas **folding** performs a *cluster-structured orthogonal projection* ($k$-means clustering + merging similar neurons with variance repair), proving strictly smaller weight-reconstruction error and functional perturbation than pruning within $<1\%$ rank slack—completely data-free and fine-tuning-free.
+   - **Model Folding** (Wang et al., ICLR 2025) and **Cut Less, Fold More** (Saukh et al., ICLR 2026, [arXiv:2602.18116](https://arxiv.org/abs/2602.18116)) unify structured compression as projection geometry: structured pruning is an *axis-aligned projection* (zeroing/dropping neurons), whereas **folding** performs a *cluster-structured orthogonal projection* ($`k`$-means clustering + merging similar neurons with variance repair), proving strictly smaller weight-reconstruction error and functional perturbation than pruning within $`<1\%`$ rank slack—completely data-free and fine-tuning-free.
 
 ---
 
@@ -32,18 +32,29 @@ Neural network weights are not arbitrary unstructured vectors; they inhabit a hi
 | **Full Distillation (Expensive)** | **Minitron** ([arXiv:2407.14679](https://arxiv.org/abs/2407.14679)), **Sheared-LLaMA** ([arXiv:2310.06694](https://arxiv.org/abs/2310.06694)) | Joint depth + width + hidden | **Days**, 50B–94B tokens, multi-GPU cluster | **50–80%** | Full dense speedup |
 
 ### Key Closed-Form Reconstruction Mathematics
-All fast training-free recovery methods approximate global loss preservation via layerwise output reconstruction on calibration activations $\mathbf{X}$:
-$$\min_{\widehat{\mathbf{W}}} \|\mathbf{W}\mathbf{X} - \widehat{\mathbf{W}}\mathbf{X}\|_F^2$$
+All fast training-free recovery methods approximate global loss preservation via layerwise output reconstruction on calibration activations $`\mathbf{X}`$:
 
-1. **OBC / SparseGPT** ([arXiv:2208.11580](https://arxiv.org/abs/2208.11580), [arXiv:2301.00774](https://arxiv.org/abs/2301.00774)): Uses damped inverse Hessian $\mathbf{H}^{-1} = (\mathbf{X}\mathbf{X}^\top + \lambda\mathbf{I})^{-1}$ to compensate remaining weights in closed form.
-2. **FLAP** ([arXiv:2312.11983](https://arxiv.org/abs/2312.11983)): Uses fluctuation-weighted importance $\mathrm{Var}(\mathbf{X}_j)\cdot\|\mathbf{W}_{:,j}\|_2^2$, standardized adaptive allocation across layers/modules, and closed-form rank-1 baseline bias compensation $\mathbf{B}_0 = \mathbf{W}((1-\mathbf{M})\odot \overline{\mathbf{X}})$. On LLaMA-7B at 50% structured pruning, FLAP (3–5 min, no retraining) achieves PPL `31.80` vs. Wanda-sp `366.43` and even beats LLM-Pruner + 3-hour LoRA (`38.12`).
-3. **SVD-LLM** ([arXiv:2403.07378](https://arxiv.org/abs/2403.07378)): Applies Cholesky data whitening $\mathbf{S}$ so $(\mathbf{S}^{-1}\mathbf{X})(\mathbf{S}^{-1}\mathbf{X})^\top = \mathbf{I}$, making singular-value truncation of $\mathbf{W}\mathbf{S}$ exact for Frobenius output error.
-4. **Anchored Closed-Form Ridge Reconstruction (for SwiGLU / Structured Width Compression):**
-   When pruning MLP channels $h = \mathrm{SiLU}(W_{\text{gate}} x) \odot (W_{\text{up}} x)$ from width $d_{\text{ff}}$ to $k$, keeping subset $S$ ($|S|=k$) and dropping $D$, we can solve for the exact optimal downstream weight matrix $\widehat{W}_{\text{down}} \in \mathbb{R}^{d \times k}$ matching the teacher MLP output $Y_{\text{teacher}}$ on calibration activations $\tilde{H}_S$ (even sequentially, propagating compressed hidden states $\tilde{X}_\ell$!):
-   $$\widehat{W}_{\text{down}} = \arg\min_{W} \left\| W \tilde{H}_S - Y_{\text{teacher}} \right\|_F^2 + \lambda \left\| W - W_{\text{down}, S} \right\|_F^2$$
-   whose exact closed-form solution is a single $k \times k$ Cholesky linear solve per layer:
-   $$\widehat{W}_{\text{down}} = \left( Y_{\text{teacher}} \tilde{H}_S^\top + \lambda W_{\text{down}, S} \right) \left( \tilde{H}_S \tilde{H}_S^\top + \lambda I_k \right)^{-1}$$
-   This requires **zero gradient steps**, **zero extra parameters**, preserves **100% exact `Qwen2ForCausalLM` / `LlamaForCausalLM` architecture**, and generalizes FLAP's rank-1 mean shift into a full rank-$k$ linear projection of dropped-neuron signal onto surviving neurons.
+```math
+\min_{\widehat{\mathbf{W}}} \|\mathbf{W}\mathbf{X} - \widehat{\mathbf{W}}\mathbf{X}\|_F^2
+```
+
+1. **OBC / SparseGPT** ([arXiv:2208.11580](https://arxiv.org/abs/2208.11580), [arXiv:2301.00774](https://arxiv.org/abs/2301.00774)): Uses damped inverse Hessian $`\mathbf{H}^{-1} = (\mathbf{X}\mathbf{X}^\top + \lambda\mathbf{I})^{-1}`$ to compensate remaining weights in closed form.
+2. **FLAP** ([arXiv:2312.11983](https://arxiv.org/abs/2312.11983)): Uses fluctuation-weighted importance $`\mathrm{Var}(\mathbf{X}_j)\cdot\|\mathbf{W}_{:,j}\|_2^2`$, standardized adaptive allocation across layers/modules, and closed-form rank-1 baseline bias compensation $`\mathbf{B}_0 = \mathbf{W}((1-\mathbf{M})\odot \overline{\mathbf{X}})`$. On LLaMA-7B at 50% structured pruning, FLAP (3–5 min, no retraining) achieves PPL `31.80` vs. Wanda-sp `366.43` and even beats LLM-Pruner + 3-hour LoRA (`38.12`).
+3. **SVD-LLM** ([arXiv:2403.07378](https://arxiv.org/abs/2403.07378)): Applies Cholesky data whitening $`\mathbf{S}`$ so $`(\mathbf{S}^{-1}\mathbf{X})(\mathbf{S}^{-1}\mathbf{X})^\top = \mathbf{I}`$, making singular-value truncation of $`\mathbf{W}\mathbf{S}`$ exact for Frobenius output error.
+#### Anchored Closed-Form Ridge Reconstruction (for SwiGLU / Structured Width Compression)
+When pruning MLP channels $`h = \mathrm{SiLU}(W_{\text{gate}} x) \odot (W_{\text{up}} x)`$ from width $`d_{\text{ff}}`$ to $`k`$, keeping subset $`S`$ ($`|S|=k`$) and dropping $`D`$, we can solve for the exact optimal downstream weight matrix $`\widehat{W}_{\text{down}} \in \mathbb{R}^{d \times k}`$ matching the teacher MLP output $`Y_{\text{teacher}}`$ on calibration activations $`\tilde{H}_S`$ (even sequentially, propagating compressed hidden states $`\tilde{X}_\ell`$!):
+
+```math
+\widehat{W}_{\text{down}} = \arg\min_{W} \left\| W \tilde{H}_S - Y_{\text{teacher}} \right\|_F^2 + \lambda \left\| W - W_{\text{down}, S} \right\|_F^2
+```
+
+whose exact closed-form solution is a single $`k \times k`$ Cholesky linear solve per layer:
+
+```math
+\widehat{W}_{\text{down}} = \left( Y_{\text{teacher}} \tilde{H}_S^\top + \lambda W_{\text{down}, S} \right) \left( \tilde{H}_S \tilde{H}_S^\top + \lambda I_k \right)^{-1}
+```
+
+This requires **zero gradient steps**, **zero extra parameters**, preserves **100% exact `Qwen2ForCausalLM` / `LlamaForCausalLM` architecture**, and generalizes FLAP's rank-1 mean shift into a full rank-$`k`$ linear projection of dropped-neuron signal onto surviving neurons.
 
 ---
 
