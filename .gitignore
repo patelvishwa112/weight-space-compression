@@ -1,0 +1,32 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS & editor clutter
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Secrets & environment variables (never commit!)
+.env
+.env.*
+*.pem
+*.key
+
+# Large model weights & temporary checkpoints (keep results/*.json and results/figures/*.png tracked)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+checkpoints/
+tmp/

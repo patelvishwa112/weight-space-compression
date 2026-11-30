@@ -1,0 +1,384 @@
+{
+  "teacher": {
+    "model_id": "ibm-granite/granite-4.2-3b",
+    "params_total": 3659737600,
+    "params_emb_head": 513802240,
+    "params_non_emb": 3145935360,
+    "params_mlp": 2516582400,
+    "arc_test": {
+      "acc_mc": 0.7218430034129693,
+      "acc_top1_vocab": 0.7252559726962458,
+      "valid_prob_mass": 0.7789162597573553,
+      "mean_margin": 1.0517278156996588
+    },
+    "mmlu_test": {
+      "acc_mc": 0.5684210526315789,
+      "acc_top1_vocab": 0.5456140350877193,
+      "valid_prob_mass": 0.7607265106286742,
+      "mean_margin": 0.356140350877193
+    },
+    "wikitext2_ppl": 19.4211208402521,
+    "prefill_tok_s": 6528.979795918317,
+    "decode_tok_s": 20.915626710877923,
+    "weight_vram_gb": 7.3194752
+  },
+  "runs": [
+    {
+      "scale_tag": "2.91B_30%MLP",
+      "method": "magnitude",
+      "num_layers": 40,
+      "intermediate_size": 5734,
+      "params_total": 2904640000,
+      "params_non_emb": 2390837760,
+      "stock_reload_verified": false,
+      "compress_time_s": 20.4,
+      "mean_rel_recon_err": null,
+      "arc_test": {
+        "acc_mc": 0.22525597269624573,
+        "acc_top1_vocab": 0.09385665529010238,
+        "valid_prob_mass": 0.2744600322330959,
+        "mean_margin": -2.1739814419795223
+      },
+      "mmlu_test": {
+        "acc_mc": 0.24912280701754386,
+        "acc_top1_vocab": 0.07192982456140351,
+        "valid_prob_mass": 0.2044037875343853,
+        "mean_margin": -1.871984649122807
+      },
+      "wikitext2_ppl": 2337.2902393738163,
+      "prefill_tok_s": 7130.897507068939,
+      "decode_tok_s": 21.28776697456369,
+      "weight_vram_gb": 5.80928
+    },
+    {
+      "scale_tag": "2.91B_30%MLP",
+      "method": "wanda_struct",
+      "num_layers": 40,
+      "intermediate_size": 5734,
+      "params_total": 2904640000,
+      "params_non_emb": 2390837760,
+      "stock_reload_verified": false,
+      "compress_time_s": 31.28,
+      "mean_rel_recon_err": null,
+      "arc_test": {
+        "acc_mc": 0.606655290102389,
+        "acc_top1_vocab": 0.590443686006826,
+        "valid_prob_mass": 0.8401968835868759,
+        "mean_margin": 0.44187286689419797
+      },
+      "mmlu_test": {
+        "acc_mc": 0.4070175438596491,
+        "acc_top1_vocab": 0.4,
+        "valid_prob_mass": 0.9147717927558544,
+        "mean_margin": -0.3014802631578947
+      },
+      "wikitext2_ppl": 34.35845632402972,
+      "prefill_tok_s": 7198.304974074577,
+      "decode_tok_s": 20.712682684873833,
+      "weight_vram_gb": 5.80928
+    },
+    {
+      "scale_tag": "2.91B_30%MLP",
+      "method": "seq_ridge_general",
+      "num_layers": 40,
+      "intermediate_size": 5734,
+      "params_total": 2904640000,
+      "params_non_emb": 2390837760,
+      "stock_reload_verified": false,
+      "compress_time_s": 385.3,
+      "mean_rel_recon_err": 0.7735,
+      "arc_test": {
+        "acc_mc": 0.3250853242320819,
+        "acc_top1_vocab": 0.32593856655290104,
+        "valid_prob_mass": 0.7333173041363965,
+        "mean_margin": -0.6764078498293515
+      },
+      "mmlu_test": {
+        "acc_mc": 0.3385964912280702,
+        "acc_top1_vocab": 0.3140350877192982,
+        "valid_prob_mass": 0.6312511251076317,
+        "mean_margin": -0.6270833333333333
+      },
+      "wikitext2_ppl": 26.938182493321516,
+      "prefill_tok_s": 7227.225492567687,
+      "decode_tok_s": 20.6679107997607,
+      "weight_vram_gb": 5.80928
+    },
+    {
+      "scale_tag": "2.91B_30%MLP",
+      "method": "seq_ridge_mixed",
+      "num_layers": 40,
+      "intermediate_size": 5734,
+      "params_total": 2904640000,
+      "params_non_emb": 2390837760,
+      "stock_reload_verified": true,
+      "compress_time_s": 274.15,
+      "mean_rel_recon_err": 0.7679,
+      "arc_test": {
+        "acc_mc": 0.6629692832764505,
+        "acc_top1_vocab": 0.6629692832764505,
+        "valid_prob_mass": 0.7849488291826069,
+        "mean_margin": 0.6367320819112628
+      },
+      "mmlu_test": {
+        "acc_mc": 0.4368421052631579,
+        "acc_top1_vocab": 0.3929824561403509,
+        "valid_prob_mass": 0.662132632559825,
+        "mean_margin": -0.2505482456140351
+      },
+      "wikitext2_ppl": 31.62272232647327,
+      "prefill_tok_s": 7243.933988217531,
+      "decode_tok_s": 20.583949571086386,
+      "weight_vram_gb": 5.80928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "naive_slice",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": false,
+      "compress_time_s": 11.88,
+      "mean_rel_recon_err": null,
+      "arc_test": {
+        "acc_mc": 0.22696245733788395,
+        "acc_top1_vocab": 0.0,
+        "valid_prob_mass": 0.009508274020255645,
+        "mean_margin": -1.1795275170648465
+      },
+      "mmlu_test": {
+        "acc_mc": 0.2736842105263158,
+        "acc_top1_vocab": 0.0,
+        "valid_prob_mass": 0.003340705084819842,
+        "mean_margin": -0.7957785087719298
+      },
+      "wikitext2_ppl": 8470.551807833932,
+      "prefill_tok_s": 9068.654279993922,
+      "decode_tok_s": 21.007510107726628,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "magnitude",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": false,
+      "compress_time_s": 15.95,
+      "mean_rel_recon_err": null,
+      "arc_test": {
+        "acc_mc": 0.2235494880546075,
+        "acc_top1_vocab": 0.01962457337883959,
+        "valid_prob_mass": 0.06048156828596307,
+        "mean_margin": -1.2862494667235496
+      },
+      "mmlu_test": {
+        "acc_mc": 0.26842105263157895,
+        "acc_top1_vocab": 0.01929824561403509,
+        "valid_prob_mass": 0.04820001380522375,
+        "mean_margin": -1.1889254385964911
+      },
+      "wikitext2_ppl": 35862.966570931116,
+      "prefill_tok_s": 9105.080331218489,
+      "decode_tok_s": 20.52444376846078,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "wanda_struct",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": false,
+      "compress_time_s": 29.13,
+      "mean_rel_recon_err": null,
+      "arc_test": {
+        "acc_mc": 0.45819112627986347,
+        "acc_top1_vocab": 0.46245733788395904,
+        "valid_prob_mass": 0.9608925438909858,
+        "mean_margin": -0.2050981228668942
+      },
+      "mmlu_test": {
+        "acc_mc": 0.32105263157894737,
+        "acc_top1_vocab": 0.32456140350877194,
+        "valid_prob_mass": 0.9533781410977988,
+        "mean_margin": -0.6754934210526315
+      },
+      "wikitext2_ppl": 66.74759039195436,
+      "prefill_tok_s": 9092.210332795017,
+      "decode_tok_s": 20.562386593857287,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "seq_ridge_general",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": false,
+      "compress_time_s": 233.22,
+      "mean_rel_recon_err": 0.8332,
+      "arc_test": {
+        "acc_mc": 0.23720136518771331,
+        "acc_top1_vocab": 0.005972696245733789,
+        "valid_prob_mass": 0.11309599046420672,
+        "mean_margin": -0.9450191979522184
+      },
+      "mmlu_test": {
+        "acc_mc": 0.2543859649122807,
+        "acc_top1_vocab": 0.012280701754385965,
+        "valid_prob_mass": 0.08851057408257094,
+        "mean_margin": -1.1774671052631578
+      },
+      "wikitext2_ppl": 40.147928111071224,
+      "prefill_tok_s": 9149.442065749887,
+      "decode_tok_s": 20.303369534073095,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "seq_ridge_mixed",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": true,
+      "compress_time_s": 165.91,
+      "mean_rel_recon_err": 0.8025,
+      "arc_test": {
+        "acc_mc": 0.5392491467576792,
+        "acc_top1_vocab": 0.5418088737201365,
+        "valid_prob_mass": 0.752682077288423,
+        "mean_margin": 0.17043515358361774
+      },
+      "mmlu_test": {
+        "acc_mc": 0.34210526315789475,
+        "acc_top1_vocab": 0.2596491228070175,
+        "valid_prob_mass": 0.5676512584258686,
+        "mean_margin": -0.5184758771929825
+      },
+      "wikitext2_ppl": 48.459662147059795,
+      "prefill_tok_s": 9136.023625584536,
+      "decode_tok_s": 20.617985906972482,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.40B_50%MLP",
+      "method": "seq_ridge_mixed+lora180s",
+      "num_layers": 40,
+      "intermediate_size": 4096,
+      "params_total": 2401446400,
+      "params_non_emb": 1887644160,
+      "stock_reload_verified": false,
+      "compress_time_s": 165.84,
+      "mean_rel_recon_err": 0.8025,
+      "heal_time_s": 180.5,
+      "heal_steps": 433,
+      "final_kl_loss": 5.4681,
+      "arc_test": {
+        "acc_mc": 0.5273037542662116,
+        "acc_top1_vocab": 0.5273037542662116,
+        "valid_prob_mass": 0.5704681065914352,
+        "mean_margin": 0.023570819112627987
+      },
+      "mmlu_test": {
+        "acc_mc": 0.34035087719298246,
+        "acc_top1_vocab": 0.24561403508771928,
+        "valid_prob_mass": 0.41838383226585935,
+        "mean_margin": -0.44786184210526314
+      },
+      "wikitext2_ppl": 46.24171422816443,
+      "prefill_tok_s": 9121.784168106271,
+      "decode_tok_s": 20.572573605609126,
+      "weight_vram_gb": 4.8028928
+    },
+    {
+      "scale_tag": "2.08B_34L_50%MLP",
+      "method": "shortgpt_bi_ridge",
+      "num_layers": 34,
+      "intermediate_size": 4096,
+      "params_total": 2118300160,
+      "params_non_emb": 1604497920,
+      "stock_reload_verified": false,
+      "compress_time_s": 143.09,
+      "mean_rel_recon_err": 0.769,
+      "arc_test": {
+        "acc_mc": 0.49829351535836175,
+        "acc_top1_vocab": 0.49402730375426623,
+        "valid_prob_mass": 0.7508650180614482,
+        "mean_margin": 0.01749146757679181
+      },
+      "mmlu_test": {
+        "acc_mc": 0.35789473684210527,
+        "acc_top1_vocab": 0.3350877192982456,
+        "valid_prob_mass": 0.7234994852048509,
+        "mean_margin": -0.475
+      },
+      "wikitext2_ppl": 57.2309130375162,
+      "prefill_tok_s": 10560.621895881455,
+      "decode_tok_s": 24.275590768310735,
+      "weight_vram_gb": 4.23660032
+    },
+    {
+      "scale_tag": "2.08B_34L_50%MLP",
+      "method": "agentic_stock_ridge_mixed",
+      "num_layers": 34,
+      "intermediate_size": 4096,
+      "params_total": 2118300160,
+      "params_non_emb": 1604497920,
+      "stock_reload_verified": true,
+      "compress_time_s": 143.1,
+      "mean_rel_recon_err": 0.7848,
+      "arc_test": {
+        "acc_mc": 0.47440273037542663,
+        "acc_top1_vocab": 0.47013651877133106,
+        "valid_prob_mass": 0.6240890654192675,
+        "mean_margin": 0.091830204778157
+      },
+      "mmlu_test": {
+        "acc_mc": 0.3140350877192982,
+        "acc_top1_vocab": 0.2649122807017544,
+        "valid_prob_mass": 0.5348810121364161,
+        "mean_margin": -0.7855263157894737
+      },
+      "wikitext2_ppl": 90.48617782193158,
+      "prefill_tok_s": 10572.328583819171,
+      "decode_tok_s": 24.122375158094062,
+      "weight_vram_gb": 4.23660032
+    },
+    {
+      "scale_tag": "2.08B_34L_50%MLP",
+      "method": "agentic_ridge+lora180s",
+      "num_layers": 34,
+      "intermediate_size": 4096,
+      "params_total": 2118300160,
+      "params_non_emb": 1604497920,
+      "stock_reload_verified": false,
+      "compress_time_s": 143.18,
+      "mean_rel_recon_err": 0.7848,
+      "heal_time_s": 180.6,
+      "heal_steps": 503,
+      "final_kl_loss": 7.5959,
+      "arc_test": {
+        "acc_mc": 0.4735494880546075,
+        "acc_top1_vocab": 0.46928327645051193,
+        "valid_prob_mass": 0.6038162762312912,
+        "mean_margin": -0.11924061433447099
+      },
+      "mmlu_test": {
+        "acc_mc": 0.3192982456140351,
+        "acc_top1_vocab": 0.3017543859649123,
+        "valid_prob_mass": 0.47523683755767365,
+        "mean_margin": -0.6593201754385964
+      },
+      "wikitext2_ppl": 75.92410780388683,
+      "prefill_tok_s": 10511.014672678364,
+      "decode_tok_s": 23.916996086013558,
+      "weight_vram_gb": 4.23660032
+    }
+  ]
+}
