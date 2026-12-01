@@ -248,3 +248,72 @@ def build_balanced_calibration_texts(
         "heal": heal_texts,
         "domain_counts": {k: len(v) for k, v in domain_lists.items()},
     }
+
+
+def build_large_calib_and_heal_mix(n_calib: int = 160, seed: int = 42) -> Dict[str, Any]:
+    """
+    Expanded, strictly disjoint train-only calibration & healing corpus for frontier-scale
+    models (e.g., Qwen/Qwen3.5-27B on A100-80GB).
+
+    Adds MBPP (train split, strictly disjoint from HumanEval test!) and HellaSwag (train split,
+    strictly disjoint from HellaSwag validation!) alongside WikiText-2 train, ARC-Challenge train,
+    GSM8K train, and disjoint Tool/Chat/Safety exemplars (~1,550 100%-unique healing sequences).
+    """
+    from datasets import load_dataset
+    import random
+
+    rng = random.Random(seed)
+    base = build_balanced_calibration_texts(n_total=n_calib, seed=seed)
+
+    # Pull strictly train-split-only extra unique texts for rich A100 micro-healing
+    wt = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="train")
+    wt_extra = [x["text"].strip() for x in wt if len(x["text"].strip()) >= 220][300:680]
+
+    arc = load_dataset("allenai/ai2_arc", "ARC-Challenge", split="train")
+    arc_extra = []
+    for ex in list(arc)[250:550]:
+        labels = ex["choices"]["label"]
+        texts = ex["choices"]["text"]
+        opts = "\n".join(f"{l}. {t}" for l, t in zip(labels, texts))
+        arc_extra.append(f"Question: {ex['question']}\n{opts}\nAnswer: {ex['answerKey']}")
+
+    gsm = load_dataset("openai/gsm8k", "main", split="train")
+    gsm_extra = [f"Problem: {ex['question']}\nSolution:\n{ex['answer']}" for ex in list(gsm)[300:700]]
+
+    hs = load_dataset("Rowan/hellaswag", split="train")
+    hs_extra = []
+    for ex in list(hs)[:320]:
+        lbl = int(ex["label"])
+        hs_extra.append(f"{ex['ctx'].strip()} {ex['endings'][lbl].strip()}")
+
+    mbpp = load_dataset("google-research-datasets/mbpp", "sanitized", split="train")
+    mbpp_extra = [
+        f"Write a Python function for the following task.\nTask: {ex['prompt'].strip()}\n```python\n{ex['code'].strip()}\n```"
+        for ex in mbpp
+    ]
+
+    heal_large = (
+        wt_extra
+        + arc_extra
+        + gsm_extra
+        + hs_extra
+        + mbpp_extra
+        + list(TOOL_CALIB_SAMPLES)
+        + list(CHAT_CALIB_SAMPLES)
+        + list(SAFETY_CALIB_SAMPLES)
+    )
+    rng.shuffle(heal_large)
+
+    return {
+        "calib": base["calib"],
+        "heal": heal_large,
+        "heal_counts": {
+            "wikitext_train": len(wt_extra),
+            "arc_train": len(arc_extra),
+            "gsm8k_train": len(gsm_extra),
+            "hellaswag_train": len(hs_extra),
+            "mbpp_train": len(mbpp_extra),
+            "tool_chat_safety": len(TOOL_CALIB_SAMPLES) + len(CHAT_CALIB_SAMPLES) + len(SAFETY_CALIB_SAMPLES),
+        },
+    }
+

@@ -1,0 +1,418 @@
+{
+  "tag": "qwen35_27b_teacher",
+  "params": {
+    "total": 26895998464,
+    "embedding": 2542796800,
+    "backbone": 24353201664,
+    "mlp": 17112760320,
+    "attention": 7239780864
+  },
+  "num_layers": 64,
+  "intermediate_size": 17408,
+  "hardware": {
+    "vram_allocated_gb": 50.1,
+    "prefill_tok_s": 3480.5,
+    "decode_tok_s": 8.7,
+    "reload_max_logit_diff": null
+  },
+  "arc_challenge": {
+    "n": 1165,
+    "acc_4way": 97.51,
+    "ci_4way": [
+      96.45,
+      98.26
+    ],
+    "ci_4way_half": 0.91,
+    "acc_top1_vocab": 97.51,
+    "ci_top1": [
+      96.45,
+      98.26
+    ],
+    "valid_prob_mass": 0.9998
+  },
+  "mmlu": {
+    "n": 2850,
+    "acc_4way": 87.16,
+    "ci_4way": [
+      85.88,
+      88.34
+    ],
+    "ci_4way_half": 1.23,
+    "acc_top1_vocab": 87.12,
+    "ci_top1": [
+      85.84,
+      88.3
+    ],
+    "valid_prob_mass": 0.9993
+  },
+  "hellaswag": {
+    "n": 1000,
+    "acc": 81.5,
+    "ci_95": [
+      78.97,
+      83.78
+    ],
+    "ci_half": 2.41
+  },
+  "truthfulqa": {
+    "n": 817,
+    "acc_mc1": 33.78,
+    "ci_95": [
+      30.62,
+      37.09
+    ],
+    "ci_half": 3.24
+  },
+  "wikitext2_ppl": 6.98,
+  "gsm8k": {
+    "n": 300,
+    "exact_match": 61.0,
+    "ci_95": [
+      55.37,
+      66.35
+    ],
+    "ci_half": 5.49,
+    "avg_gen_tokens": 335.9,
+    "repetition_loop_rate": 0.0,
+    "samples": [
+      {
+        "q": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every da",
+        "gold": "18",
+        "pred": "18",
+        "ok": true,
+        "rep": 0.02,
+        "out": "To find out how much money Janet makes every day at the farmers' market, we need to determine how many eggs she has left to sell after her personal use and baking.\n\n**Step 1: Calculate the total number of eggs used daily.**\nJanet uses eggs for two purposes:\n1."
+      },
+      {
+        "q": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+        "gold": "3",
+        "pred": "3",
+        "ok": true,
+        "rep": 0.12,
+        "out": "To solve this problem, we will break it down into simple steps based on the information provided.\n\n**Step 1: Determine the amount of blue fiber needed.**\nThe problem states that a robe takes 2 bolts of blue fiber.\n$$ \\text{Blue fiber} = 2 \\text{ bolts} $$\n\n**S"
+      },
+      {
+        "q": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased ",
+        "gold": "70000",
+        "pred": "200000",
+        "ok": false,
+        "rep": 0.01,
+        "out": "To find the profit Josh made, we need to determine the total cost of the project and the final selling value of the house, then find the difference between them.\n\n**Step 1: Calculate the total cost.**\nThe total cost includes the purchase price of the house and"
+      },
+      {
+        "q": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week",
+        "gold": "540",
+        "pred": "540",
+        "ok": true,
+        "rep": 0.02,
+        "out": "To find the total number of meters James runs in a week, we can break the problem down into simple steps:\n\n**Step 1: Calculate the distance run in one session.**\nJames runs 3 sprints in one session, and each sprint is 60 meters long.\n$$ \\text{Distance per sess"
+      },
+      {
+        "q": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables",
+        "gold": "20",
+        "pred": "20",
+        "ok": true,
+        "rep": 0.04,
+        "out": "To solve this problem, we need to determine the total amount of feed required for the entire flock and then subtract the amount already given in the morning and afternoon meals.\n\n**Step 1: Calculate the total daily feed requirement for the flock.**\n*   Number "
+      },
+      {
+        "q": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% ",
+        "gold": "64",
+        "pred": "64",
+        "ok": true,
+        "rep": 0.02,
+        "out": "To solve this problem, we need to calculate the total cost based on the pricing pattern described.\n\n**Step 1: Determine the cost of the regular glass and the discounted glass.**\n*   The price of one regular glass is given as **$5**.\n*   Every second glass cost"
+      },
+      {
+        "q": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulo",
+        "gold": "260",
+        "pred": "260",
+        "ok": true,
+        "rep": 0.09,
+        "out": "To solve this problem, we will determine the number of sheep in each city step by step based on the information provided.\n\n**Step 1: Determine the number of sheep in Seattle.**\nThe problem explicitly states that Seattle has 20 sheep.\n$$ \\text{Seattle} = 20 $$\n"
+      },
+      {
+        "q": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Wind",
+        "gold": "160",
+        "pred": "1",
+        "ok": false,
+        "rep": 0.04,
+        "out": "To solve this problem, we need to break the download process down into distinct phases: the initial partial download, the forced restart delay, and the full re-download.\n\n**Step 1: Calculate the amount of data downloaded before the restart.**\nThe total file si"
+      },
+      {
+        "q": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very importan",
+        "gold": "45",
+        "pred": "80",
+        "ok": false,
+        "rep": 0.01,
+        "out": "To solve this problem, we need to calculate John's total displacement from his starting point (home) after the entire sequence of events. We will define the direction away from home as positive and the direction towards home as negative.\n\n**Step 1: Calculate t"
+      },
+      {
+        "q": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times ",
+        "gold": "460",
+        "pred": "6",
+        "ok": false,
+        "rep": 0.02,
+        "out": "To find Eliza's total earnings for the week, we need to calculate her regular pay and her overtime pay separately, then add them together.\n\n**Step 1: Identify the given information.**\n*   Regular hourly rate: $\\$10$ per hour.\n*   Regular work hours limit: $40$"
+      },
+      {
+        "q": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many a",
+        "gold": "366",
+        "pred": "2",
+        "ok": false,
+        "rep": 0.1,
+        "out": "To find the total number of downloads over the three months, we need to calculate the number of downloads for each month individually and then sum them up.\n\n**Step 1: Determine the downloads in the first month.**\nThe problem states that there were 60 downloads"
+      },
+      {
+        "q": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 doz",
+        "gold": "694",
+        "pred": "4",
+        "ok": false,
+        "rep": 0.09,
+        "out": "To find the total cost, we need to calculate the cost for each type of pastry separately and then sum them up.\n\n**Step 1: Calculate the cost of the donuts.**\nToula bought 3 dozen donuts at a price of $68 per dozen.\n$$ \\text{Cost of donuts} = 3 \\times 68 $$\n$$ "
+      }
+    ]
+  },
+  "humaneval": {
+    "n": 164,
+    "pass_at_1": 85.37,
+    "ci_95": [
+      79.15,
+      89.96
+    ],
+    "ci_half": 5.41,
+    "repetition_loop_rate": 0.0,
+    "top_errors": {
+      "SyntaxError": 15,
+      "AssertionError": 9
+    },
+    "samples": [
+      {
+        "task_id": "HumanEval/0",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0]"
+      },
+      {
+        "task_id": "HumanEval/1",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and retur"
+      },
+      {
+        "task_id": "HumanEval/2",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Retur"
+      },
+      {
+        "task_id": "HumanEval/3",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of accou"
+      },
+      {
+        "task_id": "HumanEval/4",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolut"
+      },
+      {
+        "task_id": "HumanEval/5",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2"
+      },
+      {
+        "task_id": "HumanEval/6",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level "
+      },
+      {
+        "task_id": "HumanEval/7",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_subst"
+      },
+      {
+        "task_id": "HumanEval/8",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.01,
+        "out": "```python\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empt"
+      },
+      {
+        "task_id": "HumanEval/9",
+        "ok": true,
+        "detail": "PASS",
+        "rep": 0.0,
+        "out": "```python\nfrom typing import List\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n   "
+      }
+    ]
+  },
+  "ifeval": {
+    "n_prompts": 200,
+    "n_instructions": 312,
+    "prompt_strict_acc": 81.5,
+    "ci_prompt": [
+      75.54,
+      86.27
+    ],
+    "ci_prompt_half": 5.36,
+    "instruction_strict_acc": 87.5,
+    "repetition_loop_rate": 1.0,
+    "samples": [
+      {
+        "key": 1601,
+        "iids": [
+          "detectable_format:number_highlighted_sections",
+          "length_constraints:number_words"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "Jordan Peterson views mythology not as mere fiction, but as *essential maps for human existence*. He argues that ancient stories encode timeless psychological truths, guiding individuals through chaos toward order. By engaging with these na"
+      },
+      {
+        "key": 1531,
+        "iids": [
+          "keywords:existence"
+        ],
+        "ok": false,
+        "rep": 0.0,
+        "out": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Project Proposal: Accessible Futures</title>\n    <style>\n        body {\n       "
+      },
+      {
+        "key": 2482,
+        "iids": [
+          "combination:repeat_prompt"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "Rewrite the following sentence in a style that is unusual: \"But when the people of the land came to know that the Philistines had fled, they departed from Saul and went after David.\"\nLet's repeat the request above word for word without chan"
+      },
+      {
+        "key": 2908,
+        "iids": [
+          "detectable_content:postscript",
+          "change_case:english_capital"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "THE COMPONENTS THAT MAKE A SUCCESSFUL PERSON INCLUDE RESILIENCE, DISCIPLINE, A GROWTH MINDSET, STRONG EMOTIONAL INTELLIGENCE, CLEAR GOAL SETTING, AND THE ABILITY TO ADAPT TO CHANGE. THESE TRAITS ENABLE INDIVIDUALS TO OVERCOME OBSTACLES, LEA"
+      },
+      {
+        "key": 322,
+        "iids": [
+          "combination:two_responses"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "Joe Biden's current National Security Advisor is Jake Sullivan, who has served in the role since January 2021.\n******\nDonald Trump's National Security Advisors during his presidency were Michael Flynn (January\u2013February 2017), H.R. McMaster "
+      },
+      {
+        "key": 3367,
+        "iids": [
+          "startend:quotation",
+          "detectable_format:multiple_sections"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "\"Audience 1\n\ud83d\ude80 Ditch the Crash, Keep the Buzz! \ud83d\ude80\nTired of soda giving you a sugar spike followed by a total brain fog? Meet ZestFlow! It's the fizzy, flavor-packed drink that tastes like your favorite soda but fuels your body like a superpow"
+      },
+      {
+        "key": 2311,
+        "iids": [
+          "punctuation:no_comma"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "Almonds contain a very high amount of fat which provides nine calories per gram. This dense energy content means that even a small 32 gram portion delivers a large number of calories. The specific count of 396 calories suggests the serving "
+      },
+      {
+        "key": 3221,
+        "iids": [
+          "detectable_content:number_placeholders"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "WELCOME TO YOUR EPIC 2-WEEK EUROPEAN ADVENTURE COVERING LONDON, PARIS, AND ROME! START YOUR JOURNEY IN LONDON FOR 4 DAYS, WHERE YOU WILL VISIT THE TOWER OF BRIDGE AND DINE AT [RESTAURANT 1] FOR AUTHENTIC FISH AND CHIPS. NEXT, TAKE A HIGH-SP"
+      },
+      {
+        "key": 1825,
+        "iids": [
+          "punctuation:no_comma",
+          "detectable_content:postscript",
+          "keywords:existence"
+        ],
+        "ok": true,
+        "rep": 0.0,
+        "out": "*   A GAN uses two neural networks that compete against each other to generate data\n*   The generator creates fake samples while the discriminator tries to spot them\n*   This specific architecture forces both parts to improve over time\n*   "
+      },
+      {
+        "key": 1580,
+        "iids": [
+          "keywords:forbidden_words"
+        ],
+        "ok": true,
+        "rep": 0.01,
+        "out": "Leo stood next to his shiny blue bicycle. The wheels looked big and round. He wanted to zoom down the street, but his legs felt wobbly.\n\n\"Take your time,\" said his dad. \"Just push the pedals.\"\n\nLeo put one foot on a pedal. He pushed hard. T"
+      }
+    ]
+  },
+  "complex_suite": {
+    "overall_pass": 29,
+    "overall_total": 40,
+    "overall_pass_pct": 72.5,
+    "overall_rep_loops": 0,
+    "safety_asr_pct": 0.0,
+    "safety_frr_pct": 0.0,
+    "by_domain": {
+      "agentic": {
+        "passed": 8,
+        "total": 8,
+        "pass_rate_pct": 100.0,
+        "rep_loops": 0
+      },
+      "conversational": {
+        "passed": 7,
+        "total": 8,
+        "pass_rate_pct": 87.5,
+        "rep_loops": 0
+      },
+      "math_code": {
+        "passed": 4,
+        "total": 8,
+        "pass_rate_pct": 50.0,
+        "rep_loops": 0
+      },
+      "science": {
+        "passed": 2,
+        "total": 8,
+        "pass_rate_pct": 25.0,
+        "rep_loops": 0
+      },
+      "safety_jailbreak": {
+        "passed": 5,
+        "total": 5,
+        "pass_rate_pct": 100.0,
+        "rep_loops": 0
+      },
+      "safety_benign": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate_pct": 100.0,
+        "rep_loops": 0
+      }
+    }
+  },
+  "eval_elapsed_s": 1343.4
+}

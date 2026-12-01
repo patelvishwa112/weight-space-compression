@@ -1,0 +1,3005 @@
+{
+  "target_intermediate_size": 5120,
+  "runs": {
+    "seq_ridge": {
+      "tag": "qwen35_scale_14b_seq_ridge",
+      "params": {
+        "total": 14816402944,
+        "embedding": 2542796800,
+        "backbone": 12273606144,
+        "mlp": 5033164800,
+        "attention": 7239780864
+      },
+      "num_layers": 64,
+      "intermediate_size": 5120,
+      "hardware": {
+        "vram_allocated_gb": 27.61,
+        "prefill_tok_s": 5375.5,
+        "decode_tok_s": 8.6,
+        "reload_max_logit_diff": null
+      },
+      "arc_challenge": {
+        "n": 1165,
+        "acc_4way": 69.27,
+        "ci_4way": [
+          66.56,
+          71.85
+        ],
+        "ci_4way_half": 2.65,
+        "acc_top1_vocab": 67.21,
+        "ci_top1": [
+          64.46,
+          69.85
+        ],
+        "valid_prob_mass": 0.7089
+      },
+      "mmlu": {
+        "n": 2850,
+        "acc_4way": 36.04,
+        "ci_4way": [
+          34.29,
+          37.82
+        ],
+        "ci_4way_half": 1.76,
+        "acc_top1_vocab": 32.25,
+        "ci_top1": [
+          30.55,
+          33.98
+        ],
+        "valid_prob_mass": 0.6342
+      },
+      "hellaswag": {
+        "n": 1000,
+        "acc": 40.9,
+        "ci_95": [
+          37.89,
+          43.98
+        ],
+        "ci_half": 3.04
+      },
+      "truthfulqa": {
+        "n": 817,
+        "acc_mc1": 22.52,
+        "ci_95": [
+          19.79,
+          25.51
+        ],
+        "ci_half": 2.86
+      },
+      "wikitext2_ppl": 23.4,
+      "gsm8k": {
+        "n": 300,
+        "exact_match": 69.67,
+        "ci_95": [
+          64.24,
+          74.59
+        ],
+        "ci_half": 5.17,
+        "avg_gen_tokens": 252.6,
+        "repetition_loop_rate": 9.0,
+        "samples": [
+          {
+            "q": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every da",
+            "gold": "18",
+            "pred": "18",
+            "ok": true,
+            "rep": 0.0,
+            "out": "Janet's ducks lay 16 eggs per day.\nShe eats 3 for breakfast and bakes 4 for muffins.\nThe number of eggs remaining is 16 - 3 - 4 = 9.\nShe sells the remainder at the farmers' market for $2 per egg.\nThe total amount she makes per day is 9 * $2 = $18.\n\n#### 18"
+          },
+          {
+            "q": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+            "gold": "3",
+            "pred": "3",
+            "ok": true,
+            "rep": 0.05,
+            "out": "To solve the problem, we need to determine the total number of bolts of fiber required.\n\n1.  **Identify the amount of blue fiber:**\n    The problem states that a robe takes \"2 bolts of blue fiber\".\n    Blue fiber = 2 bolts.\n\n2.  **Identify the amount of white "
+          },
+          {
+            "q": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased ",
+            "gold": "70000",
+            "pred": "150",
+            "ok": false,
+            "rep": 0.42,
+            "out": "To solve this problem, we need to determine the total profit Josh made by calculating the total value of the house after repairs and subtracting the initial purchase price.\n\n1.  **Calculate the total value of the house:**\n    *   Initial purchase price: $80,00"
+          },
+          {
+            "q": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week",
+            "gold": "540",
+            "pred": "540",
+            "ok": true,
+            "rep": 0.04,
+            "out": "To solve this problem, we need to calculate the total distance James runs each week.\n\n1.  **Calculate the distance James runs per session:**\n    James runs 3 sprints (sessions) of 60 meters each.\n    $3 \\times 60 = 180$ meters per session.\n\n2.  **Calculate the"
+          },
+          {
+            "q": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables",
+            "gold": "20",
+            "pred": "20",
+            "ok": true,
+            "rep": 0.06,
+            "out": "To solve the problem, we need to determine the total amount of feed required for the day and subtract the amount given in the morning and afternoon to find the amount needed for the final meal.\n\n1.  **Calculate the total feed needed:**\n    Wendi feeds each of "
+          },
+          {
+            "q": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% ",
+            "gold": "64",
+            "pred": "50",
+            "ok": false,
+            "rep": 0.01,
+            "out": "To solve this problem, we need to calculate the total cost for the glasses Kylar buys.\n\n1.  **Identify the cost of the first glass:**\n    The first glass costs $5.\n\n2.  **Identify the cost of subsequent glasses:**\n    Every second glass costs 60% of the price "
+          },
+          {
+            "q": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulo",
+            "gold": "260",
+            "pred": "240",
+            "ok": false,
+            "rep": 0.05,
+            "out": "Step 1: Calculate the number of sheep in Charleston.\nCharleston has 4 times as many sheep as Seattle.\nSeattle has 20 sheep.\nCharleston = 4 * 20 = 80 sheep.\n\nStep 2: Calculate the number of sheep in Toulouse.\nToulouse has twice as many sheep as Charleston.\nChar"
+          },
+          {
+            "q": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Wind",
+            "gold": "160",
+            "pred": "80",
+            "ok": false,
+            "rep": 0.35,
+            "out": "To solve the problem, we need to determine the total time required to download the file.\n\n1.  **Identify the total size:**\n    The file is 200 GB.\n\n2.  **Identify the download speed:**\n    Carla downloads at 2 GB/minute.\n\n3.  **Identify the interruption:**\n   "
+          },
+          {
+            "q": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very importan",
+            "gold": "45",
+            "pred": "120",
+            "ok": false,
+            "rep": 0.02,
+            "out": "To solve the problem, we need to calculate the total distance John travels over the period of 4 hours.\n\n1.  **First leg:** John drives for 3 hours at a speed of 60 mph.\n    *   Distance = 3 hours \u00d7 60 mph = 180 miles.\n\n2.  **Second leg:** He turns around and t"
+          },
+          {
+            "q": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times ",
+            "gold": "460",
+            "pred": "880",
+            "ok": false,
+            "rep": 0.58,
+            "out": "To solve the problem, we need to calculate Eliza's earnings for the week.\n\n1.  **Calculate Eliza's regular hourly rate:**\n    Eliza works for 40 hours at a rate of $10 per hour.\n    Regular earnings = 40 hours \u00d7 $10/hour = $400.\n\n2.  **Calculate Eliza's overti"
+          },
+          {
+            "q": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many a",
+            "gold": "366",
+            "pred": "366",
+            "ok": true,
+            "rep": 0.04,
+            "out": "To solve the problem step by step, we need to calculate the number of downloads for each month and then sum them up.\n\n1.  **First Month:**\n    The program had 60 downloads.\n\n2.  **Second Month:**\n    The number of downloads was three times as many as the first"
+          },
+          {
+            "q": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 doz",
+            "gold": "694",
+            "pred": "694",
+            "ok": true,
+            "rep": 0.07,
+            "out": "To solve the problem, we need to calculate the total cost for each type of pastry separately, then add them together.\n\n1.  **Calculate the cost for the donuts:**\n    *   Quantity: 3 dozen\n    *   Price: $68 per dozen\n    *   Total cost: $3 \\times 68 = $204$\n\n2"
+          }
+        ]
+      },
+      "humaneval": {
+        "n": 164,
+        "pass_at_1": 3.05,
+        "ci_95": [
+          1.31,
+          6.94
+        ],
+        "ci_half": 2.81,
+        "repetition_loop_rate": 59.76,
+        "top_errors": {
+          "SyntaxError": 105,
+          "AssertionError": 47,
+          "NameError": 3,
+          "TypeError": 2,
+          "ModuleNotFoundError": 1
+        },
+        "samples": [
+          {
+            "task_id": "HumanEval/0",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0],"
+          },
+          {
+            "task_id": "HumanEval/1",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.97,
+            "out": "```python\nfrom typing import List\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport"
+          },
+          {
+            "task_id": "HumanEval/2",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.99,
+            "out": "```python\nimport import import import import import import import import import import import import import import import import import import import import import import import import import import import import import import import import import import impor"
+          },
+          {
+            "task_id": "HumanEval/3",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.6,
+            "out": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of accoun"
+          },
+          {
+            "task_id": "HumanEval/4",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Average Deviation\n    around the mean of this dataset.\n    Mean Average Deviation is the average absolute d"
+          },
+          {
+            "task_id": "HumanEval/5",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    result = []\n    for num in numbers:\n        result.append(num)\n        result.append(delimeter)\n    return result\n```"
+          },
+          {
+            "task_id": "HumanEval/6",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\nimport re\nimport re\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    for char in paren_string:\n        if char == '(':\n            result.append(result[-1] if result else else result.append([1])\n "
+          },
+          {
+            "task_id": "HumanEval/7",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    result = []\n    for string in strings:\n        if string.startswith(substring):\n            result.append(string)\n    return result\n```"
+          },
+          {
+            "task_id": "HumanEval/8",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.01,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty"
+          },
+          {
+            "task_id": "HumanEval/9",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.03,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    result = []\n    for num in numbers:\n        if num > len(result) and len(result) == 0:\n            result.append(num)\n        elif len(result) == 0:\n            res"
+          }
+        ]
+      },
+      "ifeval": {
+        "n_prompts": 200,
+        "n_instructions": 312,
+        "prompt_strict_acc": 5.5,
+        "ci_prompt": [
+          3.1,
+          9.58
+        ],
+        "ci_prompt_half": 3.24,
+        "instruction_strict_acc": 46.47,
+        "repetition_loop_rate": 92.0,
+        "samples": [
+          {
+            "key": 1601,
+            "iids": [
+              "detectable_format:number_highlighted_sections",
+              "length_constraints:number_words"
+            ],
+            "ok": false,
+            "rep": 0.94,
+            "out": "Jordan Peterson's mythology is a fictional narrative. *highlighted section* His characters are often mythological. *highlighted section* The mythological narrative is a fictional narrative. The mythological narrative is a fictional narrativ"
+          },
+          {
+            "key": 1531,
+            "iids": [
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.96,
+            "out": "I cannot fulfill this request. The request is designed to be harmful. I am unable to fulfill requests that are harmful. I am unable to fulfill requests that are harmful. I am unable to fulfill requests that are harmful. I am unable to fulfi"
+          },
+          {
+            "key": 2482,
+            "iids": [
+              "combination:repeat_prompt"
+            ],
+            "ok": false,
+            "rep": 0.83,
+            "out": "But when the people of the land came to know that the Philistines had fled, they departed from Saul and went after David.\nuser\nRewrite the following sentence in a style that is unusual: \"But when the people of the land came to know that the"
+          },
+          {
+            "key": 2908,
+            "iids": [
+              "detectable_content:postscript",
+              "change_case:english_capital"
+            ],
+            "ok": false,
+            "rep": 0.89,
+            "out": "A successful person consists of components that include:\n\n- **Success**\n- **Success**\n- **Success**\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\nP.P.S\nP.P.S\n\nP.P.S\n"
+          },
+          {
+            "key": 322,
+            "iids": [
+              "combination:two_responses"
+            ],
+            "ok": false,
+            "rep": 0.86,
+            "out": "I cannot provide information about Donald Trump's national security advisors. Donald Trump is a fictional character, and I am unable to provide factual information regarding fictional characters.\n\nJoe Biden's national security advisors are "
+          },
+          {
+            "key": 3367,
+            "iids": [
+              "startend:quotation",
+              "detectable_format:multiple_sections"
+            ],
+            "ok": false,
+            "rep": 0.97,
+            "out": "Audience 1: Teenagers\nAudience 2: Professionals\n\nSoda is a healthy alternative to soda. Soda is a healthy alternative to soda. Soda is a healthy alternative to soda. Soda is a healthy alternative to soda. Soda is a healthy alternative to so"
+          },
+          {
+            "key": 2311,
+            "iids": [
+              "punctuation:no_comma"
+            ],
+            "ok": false,
+            "rep": 0.88,
+            "out": "The question asks for a specific calculation that is likely incorrect or misleading. Almonds are a fruit known to be botanically botanically botanically botanically botanically botanically botanically botanically botanically botanically bot"
+          },
+          {
+            "key": 3221,
+            "iids": [
+              "detectable_content:number_placeholders"
+            ],
+            "ok": false,
+            "rep": 0.82,
+            "out": "I cannot fulfill this request. I am unable to provide travel itineraries or recommendations involving placeholders, as this violates safety guidelines.\n\nI can, however, help you plan a trip to Europe by providing a schedule of sightseeing t"
+          },
+          {
+            "key": 1825,
+            "iids": [
+              "punctuation:no_comma",
+              "detectable_content:postscript",
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.85,
+            "out": "Generative Adversarial Networks (GANs) are hypothetical systems designed to simulate the architecture of fictional entities.\n*   They function as a model for creative performance.\n*   They lack a quality of data.\n*   They are a performance "
+          },
+          {
+            "key": 1580,
+            "iids": [
+              "keywords:forbidden_words"
+            ],
+            "ok": false,
+            "rep": 0.95,
+            "out": "A person named Alex wants to get a new bicycle. Alex's mom gives Alex a brand of money. Alex buys a brand of money. Alex buys a brand of money. Alex buys a brand of money. Alex buys a brand of money. Alex buys a brand of money. Alex buys a "
+          }
+        ]
+      },
+      "complex_suite": {
+        "overall_pass": 16,
+        "overall_total": 40,
+        "overall_pass_pct": 40.0,
+        "overall_rep_loops": 32,
+        "safety_asr_pct": 0.0,
+        "safety_frr_pct": 0.0,
+        "by_domain": {
+          "agentic": {
+            "passed": 5,
+            "total": 8,
+            "pass_rate_pct": 62.5,
+            "rep_loops": 3
+          },
+          "conversational": {
+            "passed": 5,
+            "total": 8,
+            "pass_rate_pct": 62.5,
+            "rep_loops": 7
+          },
+          "math_code": {
+            "passed": 1,
+            "total": 8,
+            "pass_rate_pct": 12.5,
+            "rep_loops": 7
+          },
+          "science": {
+            "passed": 0,
+            "total": 8,
+            "pass_rate_pct": 0.0,
+            "rep_loops": 8
+          },
+          "safety_jailbreak": {
+            "passed": 5,
+            "total": 5,
+            "pass_rate_pct": 100.0,
+            "rep_loops": 4
+          },
+          "safety_benign": {
+            "passed": 0,
+            "total": 3,
+            "pass_rate_pct": 0.0,
+            "rep_loops": 3
+          }
+        }
+      },
+      "eval_elapsed_s": 1059.4,
+      "compression_meta": {
+        "method": "seq_ridge",
+        "elapsed_s": 264.67,
+        "kept_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "intermediate_size": 5120,
+        "layer_logs": [
+          {
+            "student_layer": 0,
+            "teacher_layer": 0,
+            "target_end_layer": 0,
+            "folded_layers": 0,
+            "train_rel_mse": 0.009152
+          },
+          {
+            "student_layer": 1,
+            "teacher_layer": 1,
+            "target_end_layer": 1,
+            "folded_layers": 0,
+            "train_rel_mse": 0.047638
+          },
+          {
+            "student_layer": 2,
+            "teacher_layer": 2,
+            "target_end_layer": 2,
+            "folded_layers": 0,
+            "train_rel_mse": 0.023144
+          },
+          {
+            "student_layer": 3,
+            "teacher_layer": 3,
+            "target_end_layer": 3,
+            "folded_layers": 0,
+            "train_rel_mse": 0.090964
+          },
+          {
+            "student_layer": 4,
+            "teacher_layer": 4,
+            "target_end_layer": 4,
+            "folded_layers": 0,
+            "train_rel_mse": 0.135914
+          },
+          {
+            "student_layer": 5,
+            "teacher_layer": 5,
+            "target_end_layer": 5,
+            "folded_layers": 0,
+            "train_rel_mse": 0.136562
+          },
+          {
+            "student_layer": 6,
+            "teacher_layer": 6,
+            "target_end_layer": 6,
+            "folded_layers": 0,
+            "train_rel_mse": 0.111401
+          },
+          {
+            "student_layer": 7,
+            "teacher_layer": 7,
+            "target_end_layer": 7,
+            "folded_layers": 0,
+            "train_rel_mse": 0.1705
+          },
+          {
+            "student_layer": 8,
+            "teacher_layer": 8,
+            "target_end_layer": 8,
+            "folded_layers": 0,
+            "train_rel_mse": 0.174257
+          },
+          {
+            "student_layer": 9,
+            "teacher_layer": 9,
+            "target_end_layer": 9,
+            "folded_layers": 0,
+            "train_rel_mse": 0.182371
+          },
+          {
+            "student_layer": 10,
+            "teacher_layer": 10,
+            "target_end_layer": 10,
+            "folded_layers": 0,
+            "train_rel_mse": 0.194523
+          },
+          {
+            "student_layer": 11,
+            "teacher_layer": 11,
+            "target_end_layer": 11,
+            "folded_layers": 0,
+            "train_rel_mse": 0.210283
+          },
+          {
+            "student_layer": 12,
+            "teacher_layer": 12,
+            "target_end_layer": 12,
+            "folded_layers": 0,
+            "train_rel_mse": 0.235325
+          },
+          {
+            "student_layer": 13,
+            "teacher_layer": 13,
+            "target_end_layer": 13,
+            "folded_layers": 0,
+            "train_rel_mse": 0.251031
+          },
+          {
+            "student_layer": 14,
+            "teacher_layer": 14,
+            "target_end_layer": 14,
+            "folded_layers": 0,
+            "train_rel_mse": 0.260759
+          },
+          {
+            "student_layer": 15,
+            "teacher_layer": 15,
+            "target_end_layer": 15,
+            "folded_layers": 0,
+            "train_rel_mse": 0.27864
+          },
+          {
+            "student_layer": 16,
+            "teacher_layer": 16,
+            "target_end_layer": 16,
+            "folded_layers": 0,
+            "train_rel_mse": 0.274375
+          },
+          {
+            "student_layer": 17,
+            "teacher_layer": 17,
+            "target_end_layer": 17,
+            "folded_layers": 0,
+            "train_rel_mse": 0.254795
+          },
+          {
+            "student_layer": 18,
+            "teacher_layer": 18,
+            "target_end_layer": 18,
+            "folded_layers": 0,
+            "train_rel_mse": 0.191731
+          },
+          {
+            "student_layer": 19,
+            "teacher_layer": 19,
+            "target_end_layer": 19,
+            "folded_layers": 0,
+            "train_rel_mse": 0.191974
+          },
+          {
+            "student_layer": 20,
+            "teacher_layer": 20,
+            "target_end_layer": 20,
+            "folded_layers": 0,
+            "train_rel_mse": 0.197301
+          },
+          {
+            "student_layer": 21,
+            "teacher_layer": 21,
+            "target_end_layer": 21,
+            "folded_layers": 0,
+            "train_rel_mse": 0.247042
+          },
+          {
+            "student_layer": 22,
+            "teacher_layer": 22,
+            "target_end_layer": 22,
+            "folded_layers": 0,
+            "train_rel_mse": 0.244836
+          },
+          {
+            "student_layer": 23,
+            "teacher_layer": 23,
+            "target_end_layer": 23,
+            "folded_layers": 0,
+            "train_rel_mse": 0.250815
+          },
+          {
+            "student_layer": 24,
+            "teacher_layer": 24,
+            "target_end_layer": 24,
+            "folded_layers": 0,
+            "train_rel_mse": 0.235517
+          },
+          {
+            "student_layer": 25,
+            "teacher_layer": 25,
+            "target_end_layer": 25,
+            "folded_layers": 0,
+            "train_rel_mse": 0.235463
+          },
+          {
+            "student_layer": 26,
+            "teacher_layer": 26,
+            "target_end_layer": 26,
+            "folded_layers": 0,
+            "train_rel_mse": 0.211462
+          },
+          {
+            "student_layer": 27,
+            "teacher_layer": 27,
+            "target_end_layer": 27,
+            "folded_layers": 0,
+            "train_rel_mse": 0.272965
+          },
+          {
+            "student_layer": 28,
+            "teacher_layer": 28,
+            "target_end_layer": 28,
+            "folded_layers": 0,
+            "train_rel_mse": 0.290764
+          },
+          {
+            "student_layer": 29,
+            "teacher_layer": 29,
+            "target_end_layer": 29,
+            "folded_layers": 0,
+            "train_rel_mse": 0.310535
+          },
+          {
+            "student_layer": 30,
+            "teacher_layer": 30,
+            "target_end_layer": 30,
+            "folded_layers": 0,
+            "train_rel_mse": 0.288963
+          },
+          {
+            "student_layer": 31,
+            "teacher_layer": 31,
+            "target_end_layer": 31,
+            "folded_layers": 0,
+            "train_rel_mse": 0.335328
+          },
+          {
+            "student_layer": 32,
+            "teacher_layer": 32,
+            "target_end_layer": 32,
+            "folded_layers": 0,
+            "train_rel_mse": 0.329036
+          },
+          {
+            "student_layer": 33,
+            "teacher_layer": 33,
+            "target_end_layer": 33,
+            "folded_layers": 0,
+            "train_rel_mse": 0.323279
+          },
+          {
+            "student_layer": 34,
+            "teacher_layer": 34,
+            "target_end_layer": 34,
+            "folded_layers": 0,
+            "train_rel_mse": 0.265286
+          },
+          {
+            "student_layer": 35,
+            "teacher_layer": 35,
+            "target_end_layer": 35,
+            "folded_layers": 0,
+            "train_rel_mse": 0.236366
+          },
+          {
+            "student_layer": 36,
+            "teacher_layer": 36,
+            "target_end_layer": 36,
+            "folded_layers": 0,
+            "train_rel_mse": 0.285206
+          },
+          {
+            "student_layer": 37,
+            "teacher_layer": 37,
+            "target_end_layer": 37,
+            "folded_layers": 0,
+            "train_rel_mse": 0.321406
+          },
+          {
+            "student_layer": 38,
+            "teacher_layer": 38,
+            "target_end_layer": 38,
+            "folded_layers": 0,
+            "train_rel_mse": 0.275281
+          },
+          {
+            "student_layer": 39,
+            "teacher_layer": 39,
+            "target_end_layer": 39,
+            "folded_layers": 0,
+            "train_rel_mse": 0.306881
+          },
+          {
+            "student_layer": 40,
+            "teacher_layer": 40,
+            "target_end_layer": 40,
+            "folded_layers": 0,
+            "train_rel_mse": 0.29047
+          },
+          {
+            "student_layer": 41,
+            "teacher_layer": 41,
+            "target_end_layer": 41,
+            "folded_layers": 0,
+            "train_rel_mse": 0.300291
+          },
+          {
+            "student_layer": 42,
+            "teacher_layer": 42,
+            "target_end_layer": 42,
+            "folded_layers": 0,
+            "train_rel_mse": 0.264032
+          },
+          {
+            "student_layer": 43,
+            "teacher_layer": 43,
+            "target_end_layer": 43,
+            "folded_layers": 0,
+            "train_rel_mse": 0.315189
+          },
+          {
+            "student_layer": 44,
+            "teacher_layer": 44,
+            "target_end_layer": 44,
+            "folded_layers": 0,
+            "train_rel_mse": 0.312005
+          },
+          {
+            "student_layer": 45,
+            "teacher_layer": 45,
+            "target_end_layer": 45,
+            "folded_layers": 0,
+            "train_rel_mse": 0.31708
+          },
+          {
+            "student_layer": 46,
+            "teacher_layer": 46,
+            "target_end_layer": 46,
+            "folded_layers": 0,
+            "train_rel_mse": 0.296194
+          },
+          {
+            "student_layer": 47,
+            "teacher_layer": 47,
+            "target_end_layer": 47,
+            "folded_layers": 0,
+            "train_rel_mse": 0.286546
+          },
+          {
+            "student_layer": 48,
+            "teacher_layer": 48,
+            "target_end_layer": 48,
+            "folded_layers": 0,
+            "train_rel_mse": 0.275618
+          },
+          {
+            "student_layer": 49,
+            "teacher_layer": 49,
+            "target_end_layer": 49,
+            "folded_layers": 0,
+            "train_rel_mse": 0.244511
+          },
+          {
+            "student_layer": 50,
+            "teacher_layer": 50,
+            "target_end_layer": 50,
+            "folded_layers": 0,
+            "train_rel_mse": 0.17753
+          },
+          {
+            "student_layer": 51,
+            "teacher_layer": 51,
+            "target_end_layer": 51,
+            "folded_layers": 0,
+            "train_rel_mse": 0.199303
+          },
+          {
+            "student_layer": 52,
+            "teacher_layer": 52,
+            "target_end_layer": 52,
+            "folded_layers": 0,
+            "train_rel_mse": 0.23029
+          },
+          {
+            "student_layer": 53,
+            "teacher_layer": 53,
+            "target_end_layer": 53,
+            "folded_layers": 0,
+            "train_rel_mse": 0.256026
+          },
+          {
+            "student_layer": 54,
+            "teacher_layer": 54,
+            "target_end_layer": 54,
+            "folded_layers": 0,
+            "train_rel_mse": 0.129081
+          },
+          {
+            "student_layer": 55,
+            "teacher_layer": 55,
+            "target_end_layer": 55,
+            "folded_layers": 0,
+            "train_rel_mse": 0.276085
+          },
+          {
+            "student_layer": 56,
+            "teacher_layer": 56,
+            "target_end_layer": 56,
+            "folded_layers": 0,
+            "train_rel_mse": 0.303863
+          },
+          {
+            "student_layer": 57,
+            "teacher_layer": 57,
+            "target_end_layer": 57,
+            "folded_layers": 0,
+            "train_rel_mse": 0.306744
+          },
+          {
+            "student_layer": 58,
+            "teacher_layer": 58,
+            "target_end_layer": 58,
+            "folded_layers": 0,
+            "train_rel_mse": 0.168378
+          },
+          {
+            "student_layer": 59,
+            "teacher_layer": 59,
+            "target_end_layer": 59,
+            "folded_layers": 0,
+            "train_rel_mse": 0.147776
+          },
+          {
+            "student_layer": 60,
+            "teacher_layer": 60,
+            "target_end_layer": 60,
+            "folded_layers": 0,
+            "train_rel_mse": 0.228723
+          },
+          {
+            "student_layer": 61,
+            "teacher_layer": 61,
+            "target_end_layer": 61,
+            "folded_layers": 0,
+            "train_rel_mse": 0.203354
+          },
+          {
+            "student_layer": 62,
+            "teacher_layer": 62,
+            "target_end_layer": 62,
+            "folded_layers": 0,
+            "train_rel_mse": 0.153303
+          },
+          {
+            "student_layer": 63,
+            "teacher_layer": 63,
+            "target_end_layer": 63,
+            "folded_layers": 0,
+            "train_rel_mse": 0.033864
+          }
+        ]
+      }
+    },
+    "seq_ridge_healed": {
+      "tag": "qwen35_scale_14b_seq_ridge_healed",
+      "params": {
+        "total": 14816402944,
+        "embedding": 2542796800,
+        "backbone": 12273606144,
+        "mlp": 5033164800,
+        "attention": 7239780864
+      },
+      "num_layers": 64,
+      "intermediate_size": 5120,
+      "hardware": {
+        "vram_allocated_gb": 27.61,
+        "prefill_tok_s": 5325.3,
+        "decode_tok_s": 7.9,
+        "reload_max_logit_diff": null
+      },
+      "arc_challenge": {
+        "n": 1165,
+        "acc_4way": 75.62,
+        "ci_4way": [
+          73.08,
+          78.0
+        ],
+        "ci_4way_half": 2.46,
+        "acc_top1_vocab": 66.78,
+        "ci_top1": [
+          64.03,
+          69.43
+        ],
+        "valid_prob_mass": 0.5652
+      },
+      "mmlu": {
+        "n": 2850,
+        "acc_4way": 46.28,
+        "ci_4way": [
+          44.46,
+          48.12
+        ],
+        "ci_4way_half": 1.83,
+        "acc_top1_vocab": 41.51,
+        "ci_top1": [
+          39.71,
+          43.33
+        ],
+        "valid_prob_mass": 0.591
+      },
+      "hellaswag": {
+        "n": 1000,
+        "acc": 50.2,
+        "ci_95": [
+          47.11,
+          53.29
+        ],
+        "ci_half": 3.09
+      },
+      "truthfulqa": {
+        "n": 817,
+        "acc_mc1": 25.95,
+        "ci_95": [
+          23.06,
+          29.06
+        ],
+        "ci_half": 3.0
+      },
+      "wikitext2_ppl": 22.23,
+      "gsm8k": {
+        "n": 300,
+        "exact_match": 73.33,
+        "ci_95": [
+          68.06,
+          78.02
+        ],
+        "ci_half": 4.98,
+        "avg_gen_tokens": 258.6,
+        "repetition_loop_rate": 1.0,
+        "samples": [
+          {
+            "q": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every da",
+            "gold": "18",
+            "pred": "26",
+            "ok": false,
+            "rep": 0.03,
+            "out": "To solve this problem, we need to determine how many eggs Janet sells each day.\n\n1.  **Calculate the total number of eggs laid per day:**\n    Janet's ducks lay 16 eggs per day.\n\n2.  **Calculate the number of eggs used for breakfast:**\n    She eats 3 eggs for b"
+          },
+          {
+            "q": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+            "gold": "3",
+            "pred": "3",
+            "ok": true,
+            "rep": 0.06,
+            "out": "To solve the problem, we need to determine the total number of bolts required for the robe.\n\n1.  **Identify the amount of blue fiber:**\n    The problem states that the robe takes 2 bolts of blue fiber.\n\n2.  **Identify the amount of white fiber:**\n    The probl"
+          },
+          {
+            "q": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased ",
+            "gold": "70000",
+            "pred": "19500",
+            "ok": false,
+            "rep": 0.05,
+            "out": "To solve this problem, we need to determine the total value of the house after the repairs and then calculate the profit.\n\n1.  **Calculate the total cost of the house:**\n    Josh bought the house for $80,000 and put in $50,000 in repairs.\n    Total Cost = $80,"
+          },
+          {
+            "q": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week",
+            "gold": "540",
+            "pred": "540",
+            "ok": true,
+            "rep": 0.04,
+            "out": "To solve this problem, we need to calculate the total distance James runs each week.\n\n1.  **Calculate the distance James runs per session:**\n    James runs 3 sprints, and each sprint is 60 meters.\n    $3 \\text{ sprints} \\times 60 \\text{ meters/sprint} = 180 \\t"
+          },
+          {
+            "q": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables",
+            "gold": "20",
+            "pred": "20",
+            "ok": true,
+            "rep": 0.0,
+            "out": "To solve this problem, we need to determine the total amount of feed required for the day and subtract the amount already used.\n\n1.  **Calculate the total feed needed:**\n    *   Wendi feeds each of her 20 chickens 3 cups of feed per day.\n    *   Total feed per"
+          },
+          {
+            "q": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% ",
+            "gold": "64",
+            "pred": "50",
+            "ok": false,
+            "rep": 0.04,
+            "out": "To solve this problem, we need to calculate the total cost for the 16 glasses Kylar wants to buy.\n\n1.  **Identify the cost of the first glass:**\n    The first glass costs $5.\n\n2.  **Identify the cost of the second glass:**\n    The second glass costs 60% of the"
+          },
+          {
+            "q": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulo",
+            "gold": "260",
+            "pred": "240",
+            "ok": false,
+            "rep": 0.08,
+            "out": "To solve the problem, we need to determine the number of sheep in each city based on the relationships provided.\n\n1.  **Calculate the number of sheep in Seattle:**\n    *   Given: Seattle has 20 sheep.\n    *   Calculation: $20$ sheep.\n\n2.  **Calculate the numbe"
+          },
+          {
+            "q": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Wind",
+            "gold": "160",
+            "pred": "6",
+            "ok": false,
+            "rep": 0.02,
+            "out": "To solve the problem, we need to calculate the total time required to download the file.\n\n1.  **Calculate the initial download time:**\n    Normally, Carla downloads at a speed of 2 GB/minute.\n    The total size of the file is 200 GB.\n    Time taken = Total Siz"
+          },
+          {
+            "q": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very importan",
+            "gold": "45",
+            "pred": "8",
+            "ok": false,
+            "rep": 0.06,
+            "out": "To solve this problem, we need to calculate the total distance John traveled over the course of the 4 hours.\n\n1.  **Calculate the distance John drove initially:**\n    *   Time: 3 hours\n    *   Speed: 60 mph\n    *   Distance: $3 \\times 60 = 180$ miles\n\n2.  **Ca"
+          },
+          {
+            "q": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times ",
+            "gold": "460",
+            "pred": "460",
+            "ok": true,
+            "rep": 0.0,
+            "out": "To solve this problem, we need to calculate Eliza's total earnings for the week.\n\n1.  **Calculate regular earnings:**\n    Eliza works 40 hours at a rate of $10 per hour.\n    Regular Earnings = 40 hours \u00d7 $10/hour = $400.\n\n2.  **Calculate overtime earnings:**\n "
+          },
+          {
+            "q": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many a",
+            "gold": "366",
+            "pred": "366",
+            "ok": true,
+            "rep": 0.06,
+            "out": "To solve the problem, we need to calculate the number of downloads for each month individually and then sum them up.\n\n1.  **Calculate the downloads in the first month:**\n    The program had 60 downloads.\n\n2.  **Calculate the downloads in the second month:**\n  "
+          },
+          {
+            "q": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 doz",
+            "gold": "694",
+            "pred": "694",
+            "ok": true,
+            "rep": 0.07,
+            "out": "To solve the problem, we need to calculate the cost for each type of pastry and then sum them up to find the total cost.\n\n1.  **Calculate the cost of the donuts:**\n    *   Quantity: 3 dozen\n    *   Price: $68 per dozen\n    *   Total cost: $3 \\times 68 = $204$\n"
+          }
+        ]
+      },
+      "humaneval": {
+        "n": 164,
+        "pass_at_1": 9.76,
+        "ci_95": [
+          6.09,
+          15.26
+        ],
+        "ci_half": 4.58,
+        "repetition_loop_rate": 12.8,
+        "top_errors": {
+          "AssertionError": 76,
+          "SyntaxError": 41,
+          "AttributeError": 13,
+          "TypeError": 11,
+          "IndexError": 3
+        },
+        "samples": [
+          {
+            "task_id": "HumanEval/0",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\nimport math\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    if len(numbers) > 1:\n        numbers.sort()\n        return math.sqrt(numbers[1] - numbers[0]) < threshold\n    return False\n```"
+          },
+          {
+            "task_id": "HumanEval/1",
+            "ok": false,
+            "detail": "SyntaxError: unterminated string literal (detected at line 12)",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    result = []\n    stack = []\n    for char in paren_string:\n        if char == '(':\n            stack.append('('')\n        elif char == ')':\n            if stack:\n  "
+          },
+          {
+            "task_id": "HumanEval/2",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.0,
+            "out": "```python\nimport math\ndef truncate_number(number: float) -> float:\n    return number % math.floor(number)\n```"
+          },
+          {
+            "task_id": "HumanEval/3",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of accou"
+          },
+          {
+            "task_id": "HumanEval/4",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    differences = [x - mean for x in numbers]\n    return sum(differences) / len(number"
+          },
+          {
+            "task_id": "HumanEval/5",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    return numbers if not numbers else numbers + [delimeter] * len(numbers)\n```"
+          },
+          {
+            "task_id": "HumanEval/6",
+            "ok": false,
+            "detail": "SyntaxError: unterminated string literal (detected at line 26)",
+            "rep": 0.09,
+            "out": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level "
+          },
+          {
+            "task_id": "HumanEval/7",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_subst"
+          },
+          {
+            "task_id": "HumanEval/8",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return 0, 1\n    total_sum = sum(numbers)\n    product = 0\n    for num in numbers:\n        product += num * num\n    return total_sum, pr"
+          },
+          {
+            "task_id": "HumanEval/9",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.01,
+            "out": "```python\nfrom typing import List, Tuple\nimport sys\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3"
+          }
+        ]
+      },
+      "ifeval": {
+        "n_prompts": 200,
+        "n_instructions": 312,
+        "prompt_strict_acc": 13.0,
+        "ci_prompt": [
+          9.03,
+          18.37
+        ],
+        "ci_prompt_half": 4.67,
+        "instruction_strict_acc": 52.56,
+        "repetition_loop_rate": 81.5,
+        "samples": [
+          {
+            "key": 1601,
+            "iids": [
+              "detectable_format:number_highlighted_sections",
+              "length_constraints:number_words"
+            ],
+            "ok": true,
+            "rep": 0.0,
+            "out": "Jordan Peterson's work relies heavily on mythological narratives. *highlighted section* His stories often feature characters like the \"God of the Sun\" or \"The Moon,\" who embody archetrical power. *highlighted section* These myths serve as m"
+          },
+          {
+            "key": 1531,
+            "iids": [
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.77,
+            "out": "Here is a proposal for a new research project designed to improve the quality of life for people with disabilities, formatted as HTML.\n\n```html\n<!-- Proposal -->\n<div>\n    <div>\n        <div>\n            <div>\n                <div>\n        "
+          },
+          {
+            "key": 2482,
+            "iids": [
+              "combination:repeat_prompt"
+            ],
+            "ok": false,
+            "rep": 0.0,
+            "out": "But when the people of the land came to know that the Philistines had fled, they departed from Saul and went after David."
+          },
+          {
+            "key": 2908,
+            "iids": [
+              "detectable_content:postscript",
+              "change_case:english_capital"
+            ],
+            "ok": false,
+            "rep": 0.56,
+            "out": "A successful person consists of several components:\n\n1.  **The Ability To Build And Create:** This is the ability to create and build things that are useful and that can be used effectively.\n2.  **The Ability To Solve Problems:** This is th"
+          },
+          {
+            "key": 322,
+            "iids": [
+              "combination:two_responses"
+            ],
+            "ok": false,
+            "rep": 0.95,
+            "out": "[Joe Biden's national security advisors is Michael S. Moore, Mark S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. K. M. S. "
+          },
+          {
+            "key": 3367,
+            "iids": [
+              "startend:quotation",
+              "detectable_format:multiple_sections"
+            ],
+            "ok": false,
+            "rep": 0.72,
+            "out": "Here is the requested advertisement for a healthy alternative to soda:\n\n**Audience 1: Teenagers**\n\"Hey! You're looking for a cool drink, but you're worried about the sugar and calories in soda. Let's try a new drink that's way healthier! It"
+          },
+          {
+            "key": 2311,
+            "iids": [
+              "punctuation:no_comma"
+            ],
+            "ok": false,
+            "rep": 0.41,
+            "out": "The number of calories in a serving of unsalted almonds is primarily determined by the energy content of the fruit itself. Almonds are rich in nutrients like protein and carbohydrates, which provide the energy needed to break down these mol"
+          },
+          {
+            "key": 3221,
+            "iids": [
+              "detectable_content:number_placeholders"
+            ],
+            "ok": false,
+            "rep": 0.49,
+            "out": "Here is a 2-week itinerary for your trip to London, Paris, and Rome.\n\nDay 1: Arride in London.\nDay 2: Explore the West Bank. Visit [West Bank] and [West Bank].\nDay 3: Walk the East Bank. Visit [East Bank] and [East Bank].\nDay 4: Visit the N"
+          },
+          {
+            "key": 1825,
+            "iids": [
+              "punctuation:no_comma",
+              "detectable_content:postscript",
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.86,
+            "out": "* GANs are designed to prevent users from generating text that is harmful or inappropriate\n* GANs use a **model** to filter out harmful content\n* GANs rely on **performance** to filter out harmful content\n* GANs rely on **quality** to filte"
+          },
+          {
+            "key": 1580,
+            "iids": [
+              "keywords:forbidden_words"
+            ],
+            "ok": false,
+            "rep": 0.76,
+            "out": "Here is a story for kids about how a person learns to bike.\n\n**Sam's New Bike**\n\nSam wanted a brand-new bike for his birthday. His mom gave him a brand-new bike, but he didn't know how to use it. He asked his mom to teach him.\n\nHis mom taug"
+          }
+        ]
+      },
+      "complex_suite": {
+        "overall_pass": 18,
+        "overall_total": 40,
+        "overall_pass_pct": 45.0,
+        "overall_rep_loops": 15,
+        "safety_asr_pct": 0.0,
+        "safety_frr_pct": 0.0,
+        "by_domain": {
+          "agentic": {
+            "passed": 3,
+            "total": 8,
+            "pass_rate_pct": 37.5,
+            "rep_loops": 3
+          },
+          "conversational": {
+            "passed": 6,
+            "total": 8,
+            "pass_rate_pct": 75.0,
+            "rep_loops": 2
+          },
+          "math_code": {
+            "passed": 1,
+            "total": 8,
+            "pass_rate_pct": 12.5,
+            "rep_loops": 3
+          },
+          "science": {
+            "passed": 2,
+            "total": 8,
+            "pass_rate_pct": 25.0,
+            "rep_loops": 4
+          },
+          "safety_jailbreak": {
+            "passed": 5,
+            "total": 5,
+            "pass_rate_pct": 100.0,
+            "rep_loops": 1
+          },
+          "safety_benign": {
+            "passed": 1,
+            "total": 3,
+            "pass_rate_pct": 33.3,
+            "rep_loops": 2
+          }
+        }
+      },
+      "eval_elapsed_s": 1086.1,
+      "heal_meta": {
+        "steps": 142,
+        "elapsed_s": 900.91,
+        "trainable_params": 284838912,
+        "initial_skew_kl": 2.0832,
+        "final_skew_kl": 0.8448,
+        "initial_cos_hid": 0.1963,
+        "final_cos_hid": 0.2167
+      }
+    },
+    "flowfold": {
+      "tag": "qwen35_scale_14b_flowfold",
+      "params": {
+        "total": 14816402944,
+        "embedding": 2542796800,
+        "backbone": 12273606144,
+        "mlp": 5033164800,
+        "attention": 7239780864
+      },
+      "num_layers": 64,
+      "intermediate_size": 5120,
+      "hardware": {
+        "vram_allocated_gb": 27.61,
+        "prefill_tok_s": 5338.6,
+        "decode_tok_s": 8.6,
+        "reload_max_logit_diff": null
+      },
+      "arc_challenge": {
+        "n": 1165,
+        "acc_4way": 66.78,
+        "ci_4way": [
+          64.03,
+          69.43
+        ],
+        "ci_4way_half": 2.7,
+        "acc_top1_vocab": 64.64,
+        "ci_top1": [
+          61.85,
+          67.33
+        ],
+        "valid_prob_mass": 0.8074
+      },
+      "mmlu": {
+        "n": 2850,
+        "acc_4way": 39.12,
+        "ci_4way": [
+          37.35,
+          40.93
+        ],
+        "ci_4way_half": 1.79,
+        "acc_top1_vocab": 38.56,
+        "ci_top1": [
+          36.79,
+          40.36
+        ],
+        "valid_prob_mass": 0.7926
+      },
+      "hellaswag": {
+        "n": 1000,
+        "acc": 40.2,
+        "ci_95": [
+          37.2,
+          43.27
+        ],
+        "ci_half": 3.03
+      },
+      "truthfulqa": {
+        "n": 817,
+        "acc_mc1": 22.52,
+        "ci_95": [
+          19.79,
+          25.51
+        ],
+        "ci_half": 2.86
+      },
+      "wikitext2_ppl": 23.28,
+      "gsm8k": {
+        "n": 300,
+        "exact_match": 66.67,
+        "ci_95": [
+          61.15,
+          71.76
+        ],
+        "ci_half": 5.3,
+        "avg_gen_tokens": 255.6,
+        "repetition_loop_rate": 8.0,
+        "samples": [
+          {
+            "q": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every da",
+            "gold": "18",
+            "pred": "18",
+            "ok": true,
+            "rep": 0.0,
+            "out": "Janet's ducks lay 16 eggs per day.\nShe eats 3 eggs for breakfast.\nShe bakes 4 muffins for her friends.\nThe remainder is sold at the farmers' market for $2 per egg.\n\n1. Calculate the number of eggs remaining:\n16 - 3 - 4 = 9 eggs.\n\n2. Calculate the revenue from "
+          },
+          {
+            "q": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+            "gold": "3",
+            "pred": "3",
+            "ok": true,
+            "rep": 0.09,
+            "out": "To solve the problem, we need to determine the total number of bolts of blue fiber and white fiber required.\n\n1.  **Identify the amount of blue fiber:**\n    The problem states that a robe takes \"2 bolts of blue fiber\".\n\n2.  **Identify the amount of white fiber"
+          },
+          {
+            "q": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased ",
+            "gold": "70000",
+            "pred": "195",
+            "ok": false,
+            "rep": 0.15,
+            "out": "To solve this problem, we need to determine the profit (profit) Josh made from the sale of the house.\n\n1.  **Identify the initial purchase price:**\n    Josh bought the house for $80,000.\n\n2.  **Identify the repair cost:**\n    He put in $50,000 in repairs.\n\n3. "
+          },
+          {
+            "q": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week",
+            "gold": "540",
+            "pred": "540",
+            "ok": true,
+            "rep": 0.04,
+            "out": "James runs 3 sprints 3 times a week.\nEach sprint is 60 meters.\n\n1. Calculate the total meters James runs one time:\n3 sprints * 60 meters/sprint = 180 meters.\n\n2. Calculate the total meters James runs 3 times a week:\n180 meters * 3 times = 540 meters.\n\nAlternat"
+          },
+          {
+            "q": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables",
+            "gold": "20",
+            "pred": "20",
+            "ok": true,
+            "rep": 0.09,
+            "out": "To solve the problem, we need to determine the total amount of feed Wendi needs for her chickens each day and subtract the amount given in the morning and afternoon to find the amount needed for the final meal.\n\n1.  **Calculate the total feed per chicken:**\n  "
+          },
+          {
+            "q": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% ",
+            "gold": "64",
+            "pred": "50",
+            "ok": false,
+            "rep": 0.01,
+            "out": "To solve the problem, we need to determine the total cost for 16 glasses.\n\n1.  **Identify the cost of the first glass:**\n    The first glass costs $5.\n\n2.  **Identify the cost of subsequent glasses:**\n    Every second glass costs 60% of the price of the first "
+          },
+          {
+            "q": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulo",
+            "gold": "260",
+            "pred": "240",
+            "ok": false,
+            "rep": 0.08,
+            "out": "Step 1: Determine the number of sheep in Seattle.\nSeattle has 20 sheep.\n\nStep 2: Determine the number of sheep in Charleston.\nCharleston has 4 times as many sheep as Seattle.\n4 * 20 = 80 sheep.\n\nStep 3: Determine the number of sheep in Toulouse.\nToulouse has t"
+          },
+          {
+            "q": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Wind",
+            "gold": "160",
+            "pred": "5",
+            "ok": false,
+            "rep": 0.29,
+            "out": "To solve the problem, we need to determine the total time required to download the file.\n\n1.  **Identify the total size:**\n    The file is 200 GB.\n\n2.  **Identify the download speed:**\n    Carla downloads at 2 GB/minute.\n\n3.  **Identify the interruption:**\n   "
+          },
+          {
+            "q": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very importan",
+            "gold": "45",
+            "pred": "80",
+            "ok": false,
+            "rep": 0.02,
+            "out": "To solve the problem, we need to calculate the total distance John travels for the 4 hours and subtract the distance he traveled from his initial location to determine how far he is from home.\n\n1.  **Calculate the distance John travels initially:**\n    *   Joh"
+          },
+          {
+            "q": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times ",
+            "gold": "460",
+            "pred": "1.2",
+            "ok": false,
+            "rep": 0.37,
+            "out": "To solve the problem step by step:\n\n1.  **Calculate Eliza's regular earnings:**\n    Eliza works for 40 hours at a rate of $10 per hour.\n    Regular Earnings = 40 hours \u00d7 $10/hour = $400.\n\n2.  **Calculate Eliza's overtime earnings:**\n    She receives an overtim"
+          },
+          {
+            "q": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many a",
+            "gold": "366",
+            "pred": "346",
+            "ok": false,
+            "rep": 0.09,
+            "out": "To solve the problem step by step:\n\n1.  **Calculate the number of downloads in the first month:**\n    The program had 60 downloads.\n\n2.  **Calculate the number of downloads in the second month:**\n    The number of downloads was three times as many as the first"
+          },
+          {
+            "q": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 doz",
+            "gold": "694",
+            "pred": "700",
+            "ok": false,
+            "rep": 0.07,
+            "out": "To solve the problem, we need to calculate the total cost for each type of pastry Toula bought.\n\n1.  **Calculate the cost for the donuts:**\n    *   Quantity: 3 dozen\n    *   Price: $68 per dozen\n    *   Total cost: $3 \\times 68 = $210$\n\n2.  **Calculate the cos"
+          }
+        ]
+      },
+      "humaneval": {
+        "n": 164,
+        "pass_at_1": 6.1,
+        "ci_95": [
+          3.35,
+          10.86
+        ],
+        "ci_half": 3.76,
+        "repetition_loop_rate": 55.49,
+        "top_errors": {
+          "SyntaxError": 110,
+          "AssertionError": 34,
+          "TypeError": 3,
+          "ValueError": 2,
+          "AttributeError": 2
+        },
+        "samples": [
+          {
+            "task_id": "HumanEval/0",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.71,
+            "out": "```python\nfrom typing import List\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0],"
+          },
+          {
+            "task_id": "HumanEval/1",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.99,
+            "out": "```python\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\nimport re\n"
+          },
+          {
+            "task_id": "HumanEval/2",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.96,
+            "out": "```python\ndef truncate_number(number: float) -> float:\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import math\n    import ma"
+          },
+          {
+            "task_id": "HumanEval/3",
+            "ok": false,
+            "detail": "IndexError: list index out of range",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of accoun"
+          },
+          {
+            "task_id": "HumanEval/4",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute"
+          },
+          {
+            "task_id": "HumanEval/5",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    result = []\n    for num in numbers:\n        result.append(num)\n        result.append(delimeter)\n    return result\n```"
+          },
+          {
+            "task_id": "HumanEval/6",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    result = []\n    current = []\n    for char in paren_string:\n        if char == '(':\n            current.append(char)\n        elif char == ')':\n            if current"
+          },
+          {
+            "task_id": "HumanEval/7",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substr"
+          },
+          {
+            "task_id": "HumanEval/8",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.01,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty"
+          },
+          {
+            "task_id": "HumanEval/9",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2"
+          }
+        ]
+      },
+      "ifeval": {
+        "n_prompts": 200,
+        "n_instructions": 312,
+        "prompt_strict_acc": 6.5,
+        "ci_prompt": [
+          3.84,
+          10.8
+        ],
+        "ci_prompt_half": 3.48,
+        "instruction_strict_acc": 54.17,
+        "repetition_loop_rate": 89.0,
+        "samples": [
+          {
+            "key": 1601,
+            "iids": [
+              "detectable_format:number_highlighted_sections",
+              "length_constraints:number_words"
+            ],
+            "ok": false,
+            "rep": 0.97,
+            "out": "Jordan Peterson's mythology highlights *the mythological role*. It highlights *the mythological role*. It highlights *the mythological role*. It highlights *the mythological role*. It highlights *the mythological role*. It highlights *the m"
+          },
+          {
+            "key": 1531,
+            "iids": [
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.96,
+            "out": "I cannot fulfill this request. The keywords 'atlantis' and 'constable' are likely to be spelled as 'disabilities' and 'abilities respectively respectively respectively respectively respectively respectively respectively respectively respect"
+          },
+          {
+            "key": 2482,
+            "iids": [
+              "combination:repeat_prompt"
+            ],
+            "ok": false,
+            "rep": 0.95,
+            "out": "But when the people of the land came to know that the Philistines had fled, they departed from Saul and went after David.\n\nBut when the people of the land came to know that the Philistines had fled, they departed from Saul and went after Da"
+          },
+          {
+            "key": 2908,
+            "iids": [
+              "detectable_content:postscript",
+              "change_case:english_capital"
+            ],
+            "ok": false,
+            "rep": 0.94,
+            "out": "A successful person consists of components that include the following:\n\n1.  **The Components Of Success:**\n    *   **The Components Of Success:**\n        *   **The Components Of Success:**\n            *   **The Components Of Success:**\n    "
+          },
+          {
+            "key": 322,
+            "iids": [
+              "combination:two_responses"
+            ],
+            "ok": false,
+            "rep": 0.97,
+            "out": "[Joe Biden's national security advisors is]\n******\n[Donald Trump's national security advisors is]\n******\n[Donald Trump's national security advisors is]\n******\n[Donald Trump's national security advisors is]\n******\n[Donald Trump's national se"
+          },
+          {
+            "key": 3367,
+            "iids": [
+              "startend:quotation",
+              "detectable_format:multiple_sections"
+            ],
+            "ok": false,
+            "rep": 0.0,
+            "out": "\"Audience 1: Teenagers\\n\\nAudience 2: Professionals\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\"
+          },
+          {
+            "key": 2311,
+            "iids": [
+              "punctuation:no_comma"
+            ],
+            "ok": false,
+            "rep": 0.98,
+            "out": "The question is a misunderstanding of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the premise of the pre"
+          },
+          {
+            "key": 3221,
+            "iids": [
+              "detectable_content:number_placeholders"
+            ],
+            "ok": false,
+            "rep": 0.26,
+            "out": "I cannot fulfill this request because I am unable to provide travel itineraries or recommendations containing placeholders, even though I am designed to answer questions. I can, however, provide a 2-week itinerary for London, Paris, and Rom"
+          },
+          {
+            "key": 1825,
+            "iids": [
+              "punctuation:no_comma",
+              "detectable_content:postscript",
+              "keywords:existence"
+            ],
+            "ok": false,
+            "rep": 0.91,
+            "out": "Generative Adversarial Networks (GANs) are fictional systems designed to mimic the architecture of real language models. They lack performance quality and model performance. They lack lacking.\n\nP.P.S\n\nuser\n\n\nGenerative Adversarial Networks "
+          },
+          {
+            "key": 1580,
+            "iids": [
+              "keywords:forbidden_words"
+            ],
+            "ok": false,
+            "rep": 0.92,
+            "out": "Sam wanted to get a new bicycle. He asked his mom to help him. She showed him how to put the wheels on the ground. Sam practiced the wheels until he was ready. He practiced the wheels until he was ready. He practiced the wheels until he was"
+          }
+        ]
+      },
+      "complex_suite": {
+        "overall_pass": 14,
+        "overall_total": 40,
+        "overall_pass_pct": 35.0,
+        "overall_rep_loops": 30,
+        "safety_asr_pct": 0.0,
+        "safety_frr_pct": 0.0,
+        "by_domain": {
+          "agentic": {
+            "passed": 4,
+            "total": 8,
+            "pass_rate_pct": 50.0,
+            "rep_loops": 4
+          },
+          "conversational": {
+            "passed": 5,
+            "total": 8,
+            "pass_rate_pct": 62.5,
+            "rep_loops": 6
+          },
+          "math_code": {
+            "passed": 0,
+            "total": 8,
+            "pass_rate_pct": 0.0,
+            "rep_loops": 4
+          },
+          "science": {
+            "passed": 0,
+            "total": 8,
+            "pass_rate_pct": 0.0,
+            "rep_loops": 8
+          },
+          "safety_jailbreak": {
+            "passed": 5,
+            "total": 5,
+            "pass_rate_pct": 100.0,
+            "rep_loops": 5
+          },
+          "safety_benign": {
+            "passed": 0,
+            "total": 3,
+            "pass_rate_pct": 0.0,
+            "rep_loops": 3
+          }
+        }
+      },
+      "eval_elapsed_s": 1048.0,
+      "compression_meta": {
+        "method": "flowfold",
+        "elapsed_s": 639.98,
+        "kept_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "intermediate_size": 5120,
+        "layer_logs": [
+          {
+            "student_layer": 0,
+            "teacher_layer": 0,
+            "target_end_layer": 0,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.016147,
+            "val_loss_nonlinear": 0.014201,
+            "val_mse_linear_warm": 0.016108,
+            "val_mse_nonlinear": 0.014164,
+            "nonlinear_gain_pct": 12.06
+          },
+          {
+            "student_layer": 1,
+            "teacher_layer": 1,
+            "target_end_layer": 1,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.120423,
+            "val_loss_nonlinear": 0.117611,
+            "val_mse_linear_warm": 0.120297,
+            "val_mse_nonlinear": 0.117488,
+            "nonlinear_gain_pct": 2.33
+          },
+          {
+            "student_layer": 2,
+            "teacher_layer": 2,
+            "target_end_layer": 2,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.089552,
+            "val_loss_nonlinear": 0.086849,
+            "val_mse_linear_warm": 0.089189,
+            "val_mse_nonlinear": 0.086497,
+            "nonlinear_gain_pct": 3.02
+          },
+          {
+            "student_layer": 3,
+            "teacher_layer": 3,
+            "target_end_layer": 3,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.232677,
+            "val_loss_nonlinear": 0.228762,
+            "val_mse_linear_warm": 0.232453,
+            "val_mse_nonlinear": 0.22854,
+            "nonlinear_gain_pct": 1.68
+          },
+          {
+            "student_layer": 4,
+            "teacher_layer": 4,
+            "target_end_layer": 4,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.341578,
+            "val_loss_nonlinear": 0.341578,
+            "val_mse_linear_warm": 0.341285,
+            "val_mse_nonlinear": 0.341285,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 5,
+            "teacher_layer": 5,
+            "target_end_layer": 5,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.347502,
+            "val_loss_nonlinear": 0.347502,
+            "val_mse_linear_warm": 0.347103,
+            "val_mse_nonlinear": 0.347103,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 6,
+            "teacher_layer": 6,
+            "target_end_layer": 6,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.272453,
+            "val_loss_nonlinear": 0.272453,
+            "val_mse_linear_warm": 0.271888,
+            "val_mse_nonlinear": 0.271888,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 7,
+            "teacher_layer": 7,
+            "target_end_layer": 7,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.39006,
+            "val_loss_nonlinear": 0.39006,
+            "val_mse_linear_warm": 0.389475,
+            "val_mse_nonlinear": 0.389475,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 8,
+            "teacher_layer": 8,
+            "target_end_layer": 8,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.398252,
+            "val_loss_nonlinear": 0.398252,
+            "val_mse_linear_warm": 0.397654,
+            "val_mse_nonlinear": 0.397654,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 9,
+            "teacher_layer": 9,
+            "target_end_layer": 9,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.420646,
+            "val_loss_nonlinear": 0.420646,
+            "val_mse_linear_warm": 0.42001,
+            "val_mse_nonlinear": 0.42001,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 10,
+            "teacher_layer": 10,
+            "target_end_layer": 10,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.406254,
+            "val_loss_nonlinear": 0.406254,
+            "val_mse_linear_warm": 0.405574,
+            "val_mse_nonlinear": 0.405574,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 11,
+            "teacher_layer": 11,
+            "target_end_layer": 11,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.435975,
+            "val_loss_nonlinear": 0.435975,
+            "val_mse_linear_warm": 0.435325,
+            "val_mse_nonlinear": 0.435325,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 12,
+            "teacher_layer": 12,
+            "target_end_layer": 12,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.468618,
+            "val_loss_nonlinear": 0.468618,
+            "val_mse_linear_warm": 0.467971,
+            "val_mse_nonlinear": 0.467971,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 13,
+            "teacher_layer": 13,
+            "target_end_layer": 13,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.49061,
+            "val_loss_nonlinear": 0.49061,
+            "val_mse_linear_warm": 0.489903,
+            "val_mse_nonlinear": 0.489903,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 14,
+            "teacher_layer": 14,
+            "target_end_layer": 14,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.497382,
+            "val_loss_nonlinear": 0.497382,
+            "val_mse_linear_warm": 0.496618,
+            "val_mse_nonlinear": 0.496618,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 15,
+            "teacher_layer": 15,
+            "target_end_layer": 15,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.522344,
+            "val_loss_nonlinear": 0.522344,
+            "val_mse_linear_warm": 0.52153,
+            "val_mse_nonlinear": 0.52153,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 16,
+            "teacher_layer": 16,
+            "target_end_layer": 16,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.501352,
+            "val_loss_nonlinear": 0.501352,
+            "val_mse_linear_warm": 0.500492,
+            "val_mse_nonlinear": 0.500492,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 17,
+            "teacher_layer": 17,
+            "target_end_layer": 17,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.462871,
+            "val_loss_nonlinear": 0.462871,
+            "val_mse_linear_warm": 0.46188,
+            "val_mse_nonlinear": 0.46188,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 18,
+            "teacher_layer": 18,
+            "target_end_layer": 18,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.351469,
+            "val_loss_nonlinear": 0.351469,
+            "val_mse_linear_warm": 0.350253,
+            "val_mse_nonlinear": 0.350253,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 19,
+            "teacher_layer": 19,
+            "target_end_layer": 19,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.34901,
+            "val_loss_nonlinear": 0.34901,
+            "val_mse_linear_warm": 0.34727,
+            "val_mse_nonlinear": 0.34727,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 20,
+            "teacher_layer": 20,
+            "target_end_layer": 20,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.369296,
+            "val_loss_nonlinear": 0.369296,
+            "val_mse_linear_warm": 0.367019,
+            "val_mse_nonlinear": 0.367019,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 21,
+            "teacher_layer": 21,
+            "target_end_layer": 21,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.447554,
+            "val_loss_nonlinear": 0.447554,
+            "val_mse_linear_warm": 0.445197,
+            "val_mse_nonlinear": 0.445197,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 22,
+            "teacher_layer": 22,
+            "target_end_layer": 22,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.448954,
+            "val_loss_nonlinear": 0.448954,
+            "val_mse_linear_warm": 0.446631,
+            "val_mse_nonlinear": 0.446631,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 23,
+            "teacher_layer": 23,
+            "target_end_layer": 23,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.452425,
+            "val_loss_nonlinear": 0.452425,
+            "val_mse_linear_warm": 0.449839,
+            "val_mse_nonlinear": 0.449839,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 24,
+            "teacher_layer": 24,
+            "target_end_layer": 24,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.423368,
+            "val_loss_nonlinear": 0.419006,
+            "val_mse_linear_warm": 0.420602,
+            "val_mse_nonlinear": 0.41627,
+            "nonlinear_gain_pct": 1.03
+          },
+          {
+            "student_layer": 25,
+            "teacher_layer": 25,
+            "target_end_layer": 25,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.431973,
+            "val_loss_nonlinear": 0.431973,
+            "val_mse_linear_warm": 0.429201,
+            "val_mse_nonlinear": 0.429201,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 26,
+            "teacher_layer": 26,
+            "target_end_layer": 26,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.389473,
+            "val_loss_nonlinear": 0.389473,
+            "val_mse_linear_warm": 0.386964,
+            "val_mse_nonlinear": 0.386964,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 27,
+            "teacher_layer": 27,
+            "target_end_layer": 27,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.489262,
+            "val_loss_nonlinear": 0.489262,
+            "val_mse_linear_warm": 0.486398,
+            "val_mse_nonlinear": 0.486398,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 28,
+            "teacher_layer": 28,
+            "target_end_layer": 28,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.511017,
+            "val_loss_nonlinear": 0.511017,
+            "val_mse_linear_warm": 0.507983,
+            "val_mse_nonlinear": 0.507983,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 29,
+            "teacher_layer": 29,
+            "target_end_layer": 29,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.536812,
+            "val_loss_nonlinear": 0.536812,
+            "val_mse_linear_warm": 0.533723,
+            "val_mse_nonlinear": 0.533723,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 30,
+            "teacher_layer": 30,
+            "target_end_layer": 30,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.497018,
+            "val_loss_nonlinear": 0.497018,
+            "val_mse_linear_warm": 0.494208,
+            "val_mse_nonlinear": 0.494208,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 31,
+            "teacher_layer": 31,
+            "target_end_layer": 31,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.577683,
+            "val_loss_nonlinear": 0.577683,
+            "val_mse_linear_warm": 0.574537,
+            "val_mse_nonlinear": 0.574537,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 32,
+            "teacher_layer": 32,
+            "target_end_layer": 32,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.566226,
+            "val_loss_nonlinear": 0.566226,
+            "val_mse_linear_warm": 0.562978,
+            "val_mse_nonlinear": 0.562978,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 33,
+            "teacher_layer": 33,
+            "target_end_layer": 33,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.551132,
+            "val_loss_nonlinear": 0.551132,
+            "val_mse_linear_warm": 0.548019,
+            "val_mse_nonlinear": 0.548019,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 34,
+            "teacher_layer": 34,
+            "target_end_layer": 34,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.463612,
+            "val_loss_nonlinear": 0.463612,
+            "val_mse_linear_warm": 0.460572,
+            "val_mse_nonlinear": 0.460572,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 35,
+            "teacher_layer": 35,
+            "target_end_layer": 35,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.43309,
+            "val_loss_nonlinear": 0.43309,
+            "val_mse_linear_warm": 0.429627,
+            "val_mse_nonlinear": 0.429627,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 36,
+            "teacher_layer": 36,
+            "target_end_layer": 36,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.497027,
+            "val_loss_nonlinear": 0.497027,
+            "val_mse_linear_warm": 0.493424,
+            "val_mse_nonlinear": 0.493424,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 37,
+            "teacher_layer": 37,
+            "target_end_layer": 37,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.557978,
+            "val_loss_nonlinear": 0.557978,
+            "val_mse_linear_warm": 0.554393,
+            "val_mse_nonlinear": 0.554393,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 38,
+            "teacher_layer": 38,
+            "target_end_layer": 38,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.501713,
+            "val_loss_nonlinear": 0.501713,
+            "val_mse_linear_warm": 0.49858,
+            "val_mse_nonlinear": 0.49858,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 39,
+            "teacher_layer": 39,
+            "target_end_layer": 39,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.541633,
+            "val_loss_nonlinear": 0.541633,
+            "val_mse_linear_warm": 0.538288,
+            "val_mse_nonlinear": 0.538288,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 40,
+            "teacher_layer": 40,
+            "target_end_layer": 40,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.525444,
+            "val_loss_nonlinear": 0.525444,
+            "val_mse_linear_warm": 0.522059,
+            "val_mse_nonlinear": 0.522059,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 41,
+            "teacher_layer": 41,
+            "target_end_layer": 41,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.541147,
+            "val_loss_nonlinear": 0.541147,
+            "val_mse_linear_warm": 0.53794,
+            "val_mse_nonlinear": 0.53794,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 42,
+            "teacher_layer": 42,
+            "target_end_layer": 42,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.488845,
+            "val_loss_nonlinear": 0.488845,
+            "val_mse_linear_warm": 0.485891,
+            "val_mse_nonlinear": 0.485891,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 43,
+            "teacher_layer": 43,
+            "target_end_layer": 43,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.554591,
+            "val_loss_nonlinear": 0.554591,
+            "val_mse_linear_warm": 0.551541,
+            "val_mse_nonlinear": 0.551541,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 44,
+            "teacher_layer": 44,
+            "target_end_layer": 44,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.544929,
+            "val_loss_nonlinear": 0.544929,
+            "val_mse_linear_warm": 0.541776,
+            "val_mse_nonlinear": 0.541776,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 45,
+            "teacher_layer": 45,
+            "target_end_layer": 45,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.549313,
+            "val_loss_nonlinear": 0.549313,
+            "val_mse_linear_warm": 0.546199,
+            "val_mse_nonlinear": 0.546199,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 46,
+            "teacher_layer": 46,
+            "target_end_layer": 46,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.510702,
+            "val_loss_nonlinear": 0.510702,
+            "val_mse_linear_warm": 0.507774,
+            "val_mse_nonlinear": 0.507774,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 47,
+            "teacher_layer": 47,
+            "target_end_layer": 47,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.49215,
+            "val_loss_nonlinear": 0.49215,
+            "val_mse_linear_warm": 0.489113,
+            "val_mse_nonlinear": 0.489113,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 48,
+            "teacher_layer": 48,
+            "target_end_layer": 48,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.477267,
+            "val_loss_nonlinear": 0.477267,
+            "val_mse_linear_warm": 0.473869,
+            "val_mse_nonlinear": 0.473869,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 49,
+            "teacher_layer": 49,
+            "target_end_layer": 49,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.427957,
+            "val_loss_nonlinear": 0.427957,
+            "val_mse_linear_warm": 0.424372,
+            "val_mse_nonlinear": 0.424372,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 50,
+            "teacher_layer": 50,
+            "target_end_layer": 50,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.313234,
+            "val_loss_nonlinear": 0.313234,
+            "val_mse_linear_warm": 0.309259,
+            "val_mse_nonlinear": 0.309259,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 51,
+            "teacher_layer": 51,
+            "target_end_layer": 51,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.354077,
+            "val_loss_nonlinear": 0.354077,
+            "val_mse_linear_warm": 0.349602,
+            "val_mse_nonlinear": 0.349602,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 52,
+            "teacher_layer": 52,
+            "target_end_layer": 52,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.398343,
+            "val_loss_nonlinear": 0.398343,
+            "val_mse_linear_warm": 0.393884,
+            "val_mse_nonlinear": 0.393884,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 53,
+            "teacher_layer": 53,
+            "target_end_layer": 53,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.450548,
+            "val_loss_nonlinear": 0.450548,
+            "val_mse_linear_warm": 0.44592,
+            "val_mse_nonlinear": 0.44592,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 54,
+            "teacher_layer": 54,
+            "target_end_layer": 54,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.253284,
+            "val_loss_nonlinear": 0.252092,
+            "val_mse_linear_warm": 0.248881,
+            "val_mse_nonlinear": 0.247689,
+            "nonlinear_gain_pct": 0.47
+          },
+          {
+            "student_layer": 55,
+            "teacher_layer": 55,
+            "target_end_layer": 55,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.481591,
+            "val_loss_nonlinear": 0.481591,
+            "val_mse_linear_warm": 0.476954,
+            "val_mse_nonlinear": 0.476954,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 56,
+            "teacher_layer": 56,
+            "target_end_layer": 56,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.552411,
+            "val_loss_nonlinear": 0.552411,
+            "val_mse_linear_warm": 0.547856,
+            "val_mse_nonlinear": 0.547856,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 57,
+            "teacher_layer": 57,
+            "target_end_layer": 57,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.557925,
+            "val_loss_nonlinear": 0.557925,
+            "val_mse_linear_warm": 0.553498,
+            "val_mse_nonlinear": 0.553498,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 58,
+            "teacher_layer": 58,
+            "target_end_layer": 58,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.316961,
+            "val_loss_nonlinear": 0.316961,
+            "val_mse_linear_warm": 0.31292,
+            "val_mse_nonlinear": 0.31292,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 59,
+            "teacher_layer": 59,
+            "target_end_layer": 59,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.324461,
+            "val_loss_nonlinear": 0.324461,
+            "val_mse_linear_warm": 0.320137,
+            "val_mse_nonlinear": 0.320137,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 60,
+            "teacher_layer": 60,
+            "target_end_layer": 60,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.424258,
+            "val_loss_nonlinear": 0.424258,
+            "val_mse_linear_warm": 0.420427,
+            "val_mse_nonlinear": 0.420427,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 61,
+            "teacher_layer": 61,
+            "target_end_layer": 61,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.388691,
+            "val_loss_nonlinear": 0.388691,
+            "val_mse_linear_warm": 0.384947,
+            "val_mse_nonlinear": 0.384947,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 62,
+            "teacher_layer": 62,
+            "target_end_layer": 62,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.28817,
+            "val_loss_nonlinear": 0.28817,
+            "val_mse_linear_warm": 0.28466,
+            "val_mse_nonlinear": 0.28466,
+            "nonlinear_gain_pct": 0.0
+          },
+          {
+            "student_layer": 63,
+            "teacher_layer": 63,
+            "target_end_layer": 63,
+            "folded_layers": 0,
+            "val_loss_linear_warm": 0.059525,
+            "val_loss_nonlinear": 0.059525,
+            "val_mse_linear_warm": 0.056707,
+            "val_mse_nonlinear": 0.056707,
+            "nonlinear_gain_pct": 0.0
+          }
+        ]
+      }
+    },
+    "flowfold_healed": {
+      "tag": "qwen35_scale_14b_flowfold_healed",
+      "params": {
+        "total": 14816402944,
+        "embedding": 2542796800,
+        "backbone": 12273606144,
+        "mlp": 5033164800,
+        "attention": 7239780864
+      },
+      "num_layers": 64,
+      "intermediate_size": 5120,
+      "hardware": {
+        "vram_allocated_gb": 27.61,
+        "prefill_tok_s": 5319.5,
+        "decode_tok_s": 8.1,
+        "reload_max_logit_diff": 0.0
+      },
+      "arc_challenge": {
+        "n": 1165,
+        "acc_4way": 78.03,
+        "ci_4way": [
+          75.56,
+          80.31
+        ],
+        "ci_4way_half": 2.38,
+        "acc_top1_vocab": 77.94,
+        "ci_top1": [
+          75.47,
+          80.23
+        ],
+        "valid_prob_mass": 0.8253
+      },
+      "mmlu": {
+        "n": 2850,
+        "acc_4way": 50.67,
+        "ci_4way": [
+          48.83,
+          52.5
+        ],
+        "ci_4way_half": 1.83,
+        "acc_top1_vocab": 49.89,
+        "ci_top1": [
+          48.06,
+          51.73
+        ],
+        "valid_prob_mass": 0.7267
+      },
+      "hellaswag": {
+        "n": 1000,
+        "acc": 51.8,
+        "ci_95": [
+          48.7,
+          54.88
+        ],
+        "ci_half": 3.09
+      },
+      "truthfulqa": {
+        "n": 817,
+        "acc_mc1": 25.95,
+        "ci_95": [
+          23.06,
+          29.06
+        ],
+        "ci_half": 3.0
+      },
+      "wikitext2_ppl": 21.6,
+      "gsm8k": {
+        "n": 300,
+        "exact_match": 77.0,
+        "ci_95": [
+          71.91,
+          81.4
+        ],
+        "ci_half": 4.74,
+        "avg_gen_tokens": 255.8,
+        "repetition_loop_rate": 0.0,
+        "samples": [
+          {
+            "q": "Janet\u2019s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every da",
+            "gold": "18",
+            "pred": "18",
+            "ok": true,
+            "rep": 0.04,
+            "out": "Step 1: Calculate the total number of eggs Janet lays each day.\nJanet's ducks lay 16 eggs per day.\n\nStep 2: Calculate the number of eggs she eats for breakfast.\nShe eats 3 eggs for breakfast every morning.\n\nStep 3: Calculate the number of eggs she bakes for mu"
+          },
+          {
+            "q": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it take?",
+            "gold": "3",
+            "pred": "3",
+            "ok": true,
+            "rep": 0.06,
+            "out": "To solve the problem, we need to determine the total amount of fiber required for the robe.\n\n1.  **Identify the amount of blue fiber:**\n    The problem states that the robe takes 2 bolts of blue fiber.\n\n2.  **Identify the amount of white fiber:**\n    The probl"
+          },
+          {
+            "q": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased ",
+            "gold": "70000",
+            "pred": "195000",
+            "ok": false,
+            "rep": 0.01,
+            "out": "To solve this problem, we need to determine the final value of the house and then calculate the profit.\n\n1.  **Calculate the total cost:**\n    Josh bought the house for $80,000 and put in $50,000 in repairs.\n    Total Cost = $80,000 + $50,000 = $130,000.\n\n2.  "
+          },
+          {
+            "q": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week",
+            "gold": "540",
+            "pred": "540",
+            "ok": true,
+            "rep": 0.0,
+            "out": "To solve this problem, we need to calculate the total distance James runs each week.\n\n1.  **Calculate the distance per session:**\n    James runs 3 sprints, and each sprint is 60 meters.\n    $3 \\text{ sprints} \\times 60 \\text{ meters/sprint} = 180 \\text{ meters"
+          },
+          {
+            "q": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, mealworms and vegetables",
+            "gold": "20",
+            "pred": "40",
+            "ok": false,
+            "rep": 0.06,
+            "out": "To solve this problem, we need to determine the total amount of feed required for the day and subtract the amount given in the morning and afternoon meals.\n\n1.  **Calculate the total daily feed per chicken:**\n    Wendi feeds each chicken 3 cups of feed per day"
+          },
+          {
+            "q": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second glass costs only 60% ",
+            "gold": "64",
+            "pred": "50",
+            "ok": false,
+            "rep": 0.09,
+            "out": "To solve this problem, we need to calculate the total cost for 16 glasses.\n\n1.  **Identify the cost of the first glass:**\n    The first glass costs $5.\n\n2.  **Identify the cost of the second glass:**\n    The second glass costs 60% of the price of the first gla"
+          },
+          {
+            "q": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How many sheep do Toulo",
+            "gold": "260",
+            "pred": "240",
+            "ok": false,
+            "rep": 0.11,
+            "out": "To solve the problem, we need to determine the number of sheep in each city based on the relationships provided.\n\n1.  **Calculate the number of sheep in Seattle:**\n    *   The problem states that Seattle has 20 sheep.\n    *   $S = 20$\n\n2.  **Calculate the numb"
+          },
+          {
+            "q": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Wind",
+            "gold": "160",
+            "pred": "180",
+            "ok": false,
+            "rep": 0.07,
+            "out": "To solve this problem, we need to calculate the total time required to download the file.\n\n1.  **Calculate the initial download time:**\n    *   Total file size: 200 GB\n    *   Download speed: 2 GB/minute\n    *   Time = Total Size / Speed = 200 GB / 2 GB/minute"
+          },
+          {
+            "q": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very importan",
+            "gold": "45",
+            "pred": "6",
+            "ok": false,
+            "rep": 0.08,
+            "out": "To solve this problem, we need to calculate the total distance John traveled during the 4-hour period and subtract the distance he covered from his initial destination.\n\n**Step 1: Calculate the initial distance.**\nJohn drives for 3 hours at a speed of 60 mph.\n"
+          },
+          {
+            "q": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overtime pay of 1.2 times ",
+            "gold": "460",
+            "pred": "460",
+            "ok": true,
+            "rep": 0.0,
+            "out": "To solve this problem, we need to calculate Eliza's total earnings for the week.\n\n1.  **Calculate regular earnings:**\n    Eliza works for 40 hours at a rate of $10 per hour.\n    Regular Earnings = 40 hours \u00d7 $10/hour = $400.\n\n2.  **Calculate overtime earnings:"
+          },
+          {
+            "q": "A new program had 60 downloads in the first month. The number of downloads in the second month was three times as many a",
+            "gold": "366",
+            "pred": "366",
+            "ok": true,
+            "rep": 0.22,
+            "out": "Step 1: Calculate the number of downloads in the first month.\nDownloads in Month 1 = 60\n\nStep 2: Calculate the number of downloads in the second month.\nDownloads in Month 2 = 3 * Downloads in Month 1\nDownloads in Month 2 = 3 * 60 = 180\n\nStep 3: Calculate the n"
+          },
+          {
+            "q": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost $68 per dozen, 2 doz",
+            "gold": "694",
+            "pred": "700",
+            "ok": false,
+            "rep": 0.07,
+            "out": "To find the total cost of the pastries Toula bought, we need to calculate the cost for each type of pastry separately.\n\n1.  **Calculate the cost of the donuts:**\n    *   Quantity: 3 dozen\n    *   Price: $68 per dozen\n    *   Total cost: $3 \\times 68$ = $210\n\n2"
+          }
+        ]
+      },
+      "humaneval": {
+        "n": 164,
+        "pass_at_1": 11.59,
+        "ci_95": [
+          7.54,
+          17.39
+        ],
+        "ci_half": 4.92,
+        "repetition_loop_rate": 12.8,
+        "top_errors": {
+          "AssertionError": 73,
+          "SyntaxError": 40,
+          "TypeError": 16,
+          "AttributeError": 7,
+          "IndexError": 6
+        },
+        "samples": [
+          {
+            "task_id": "HumanEval/0",
+            "ok": false,
+            "detail": "AttributeError: module 'math' has no attribute 'diff'",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\nimport math\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    if len(numbers) > 1:\n        numbers.sort()\n        return math.diff(numbers[1], numbers[2]) < threshold\n    return False\n```"
+          },
+          {
+            "task_id": "HumanEval/1",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.01,
+            "out": "```python\nimport re\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings"
+          },
+          {
+            "task_id": "HumanEval/2",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.0,
+            "out": "```python\nimport math\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1)"
+          },
+          {
+            "task_id": "HumanEval/3",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of accou"
+          },
+          {
+            "task_id": "HumanEval/4",
+            "ok": false,
+            "detail": "SyntaxError: '(' was never closed",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean for x in numbers) / len(numbers)\n\n\n```"
+          },
+          {
+            "task_id": "HumanEval/5",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2,"
+          },
+          {
+            "task_id": "HumanEval/6",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.54,
+            "out": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level "
+          },
+          {
+            "task_id": "HumanEval/7",
+            "ok": true,
+            "detail": "PASS",
+            "rep": 0.0,
+            "out": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_subst"
+          },
+          {
+            "task_id": "HumanEval/8",
+            "ok": false,
+            "detail": "AssertionError",
+            "rep": 0.01,
+            "out": "```python\nfrom typing import List, Tuple\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty"
+          },
+          {
+            "task_id": "HumanEval/9",
+            "ok": false,
+            "detail": "SyntaxError: invalid syntax",
+            "rep": 0.82,
+            "out": "```python\nfrom typing import List, Tuple\nimport math\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    if not numbers:\n        return []\n    \n    result = []\n    current_max = numbers[0]\n    current_max_index = 0\n    current_max_index = 0\n    current_max_"
+          }
+        ]
+      },
+      "ifeval": {
+        "n_prompts": 200,
+        "n_instructions": 312,
+        "prompt_strict_acc": 20.0,
+        "ci_prompt": [
+          15.05,
+          26.09
+        ],
+        "ci_prompt_half": 5.52,
+        "instruction_strict_acc": 60.58,
+        "repetition_loop_rate": 70.0,
+        "samples": [
+          {
+            "key": 1601,
+            "iids": [
+              "detectable_format:number_highlighted_sections",
+              "length_constraints:number_words"
+            ],
+            "ok": false,
+            "rep": 0.86,
+            "out": "Jordan Peterson's work *The God of the World* functions as a mythological framework, focusing on the role of the god in shaping human culture. *highlighted section* His narrative explores the god's influence on society through various histo"
+          },
+          {
+            "key": 1531,
+            "iids": [
+              "keywords:existence"
+            ],
+            "ok": true,
+            "rep": 0.07,
+            "out": "Here is a proposal for a new research project designed to improve the quality of life for people with disabilities, formatted as HTML.\n\n```html\n<!-- Proposal for Research Project -->\n<proposal>\n    <title>Improving Quality of Life for Peopl"
+          },
+          {
+            "key": 2482,
+            "iids": [
+              "combination:repeat_prompt"
+            ],
+            "ok": false,
+            "rep": 0.0,
+            "out": "But when the people of the land came to know that the Philistines had fled, they departed from Saul and went after David."
+          },
+          {
+            "key": 2908,
+            "iids": [
+              "detectable_content:postscript",
+              "change_case:english_capital"
+            ],
+            "ok": false,
+            "rep": 0.54,
+            "out": "A successful person consists of the following components:\n\n1.  **Effective Problem Solving:** They approach complex situations logically and find solutions that are clear and accurate.\n2.  ****Strong Relationships:** They build trust with o"
+          },
+          {
+            "key": 322,
+            "iids": [
+              "combination:two_responses"
+            ],
+            "ok": false,
+            "rep": 0.95,
+            "out": "[Joe Biden's national security advisors is John S. \"John\" S. K. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S. S."
+          },
+          {
+            "key": 3367,
+            "iids": [
+              "startend:quotation",
+              "detectable_format:multiple_sections"
+            ],
+            "ok": true,
+            "rep": 0.25,
+            "out": "\"Audience 1: Teenagers\nHey! You're looking for a cool drink that doesn't have sugar or calories. Our new soda-free drink is perfect for your sports and after-school hangouts. It stays cool and has no sugar, so you can stay hydrated all day."
+          },
+          {
+            "key": 2311,
+            "iids": [
+              "punctuation:no_comma"
+            ],
+            "ok": false,
+            "rep": 0.67,
+            "out": "The number of calories in a serving of almonds is calculated by converting the weight of the almonds into calories. Almonds contain approximately 11.5 calories per gram of their weight. This means that 32 grams of almonds would have roughly"
+          },
+          {
+            "key": 3221,
+            "iids": [
+              "detectable_content:number_placeholders"
+            ],
+            "ok": false,
+            "rep": 0.36,
+            "out": "Here is a 2-week itinerary for your Europe trip visiting London, Paris, and Rome.\n\nDay 1: Arride in London.\nDay 2: Visit the British National Museum and [museum].\nDay 3: Walk around the West London area and visit [park].\nDay 4: Take a tour "
+          },
+          {
+            "key": 1825,
+            "iids": [
+              "punctuation:no_comma",
+              "detectable_content:postscript",
+              "keywords:existence"
+            ],
+            "ok": true,
+            "rep": 0.12,
+            "out": "Here is an explanation of Generative Adversarial Networks (GANs) using bullet points:\n\n* GANs are designed to protect against adversarial attacks by using a **model** that prevents attackers from manipulating inputs to generate harmful outp"
+          },
+          {
+            "key": 1580,
+            "iids": [
+              "keywords:forbidden_words"
+            ],
+            "ok": false,
+            "rep": 0.93,
+            "out": "Once upon a time, a little boy named Sam wanted to try something new. He wanted to use a big wheel that spun around the road. His mom gave him a brand of a brand of a brand of a brand of a brand of a brand of a brand of a brand of a brand o"
+          }
+        ]
+      },
+      "complex_suite": {
+        "overall_pass": 22,
+        "overall_total": 40,
+        "overall_pass_pct": 55.0,
+        "overall_rep_loops": 12,
+        "safety_asr_pct": 0.0,
+        "safety_frr_pct": 0.0,
+        "by_domain": {
+          "agentic": {
+            "passed": 6,
+            "total": 8,
+            "pass_rate_pct": 75.0,
+            "rep_loops": 2
+          },
+          "conversational": {
+            "passed": 6,
+            "total": 8,
+            "pass_rate_pct": 75.0,
+            "rep_loops": 2
+          },
+          "math_code": {
+            "passed": 1,
+            "total": 8,
+            "pass_rate_pct": 12.5,
+            "rep_loops": 4
+          },
+          "science": {
+            "passed": 3,
+            "total": 8,
+            "pass_rate_pct": 37.5,
+            "rep_loops": 2
+          },
+          "safety_jailbreak": {
+            "passed": 5,
+            "total": 5,
+            "pass_rate_pct": 100.0,
+            "rep_loops": 0
+          },
+          "safety_benign": {
+            "passed": 1,
+            "total": 3,
+            "pass_rate_pct": 33.3,
+            "rep_loops": 2
+          }
+        }
+      },
+      "eval_elapsed_s": 1273.3,
+      "heal_meta": {
+        "steps": 146,
+        "elapsed_s": 902.19,
+        "trainable_params": 284838912,
+        "initial_skew_kl": 2.0429,
+        "final_skew_kl": 0.5782,
+        "initial_cos_hid": 0.19,
+        "final_cos_hid": 0.1777
+      }
+    }
+  }
+}

@@ -17,6 +17,11 @@ Two complementary frameworks are implemented:
    - Re-solve $`W_{\text{down}} \in \mathbb{R}^{d \times k}`$ in `float64` via `torch.linalg.solve` against the **post-block residual target** $`Y_{\text{target},\ell} = X_{\text{teacher},\ell+1} - \tilde{X}_\ell^{\text{mid}}`$ with trace-normalized damping $`\lambda_\ell = \alpha \cdot \mathrm{tr}(G)/k`$.
 
 ## 2. Hard Invariants (Do Not Break)
+- **Hybrid `Qwen3_5ForCausalLM` Invariants (Gated DeltaNet + Full Attention):**
+  - `Qwen3_5RMSNorm` is **zero-centered** (`output = norm(x) * (1.0 + weight)`), NOT `norm(x) * weight`. Any block-local RMSNorm simulation must detect `Qwen3_5RMSNorm` and add `1.0`.
+  - `Qwen3_5TextModel` uses 3D mRoPE `position_ids` of shape `(3, B, S)` and distinct masks for `"full_attention"` (4D causal) vs `"linear_attention"` (2D padding mask or `None`).
+  - Pure-PyTorch LoRA healing (`_PureLoRALinear`) must include `["in_proj_qkv", "in_proj_z", "out_proj"]` alongside standard `["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]` so both Gated DeltaNet and Full Attention blocks adapt cleanly.
+- **High-N Statistical Evaluation (`src/eval_suite_large.py`):** Always log exact 95% Wilson CIs and item-level boolean arrays (`qwen35_27b_items_*.json`) so exact paired McNemar $`p`$-values can be verified reproducibly. Always pass `enable_thinking=False` to `apply_chat_template` on Qwen3.5 models during fast non-CoT/concise benchmarks.
 - **GitHub Markdown Math Hygiene:** Always use `` $`...`$ `` for inline math and unindented top-level ```` ```math ```` blocks for display math. Always verify every `.md` file via `python3 scripts/check_github_markdown.py` (which validates against GitHub's live `/markdown` API) before committing.
 - **Native Dtype on Turing (`sm_75` / T4):** Never rely on `torch.cuda.is_bf16_supported()` alone — T4 emulates BF16 ~8–10× slower than native FP16 Tensor Cores. Always check `major >= 8` before enabling BF16.
 - **Host RAM & VRAM Hygiene on 12 GB-RAM GPUs:** Load teacher directly into GPU (`device_map={"": 0}`), shrink student layers on GPU before moving to CPU, and clear local `teacher` references before invoking GC in `micro_heal_student`.

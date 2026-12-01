@@ -4,7 +4,8 @@
 
 This repository presents an open, fully reproducible research program spanning **non-linear curved-metric weight-space compression (`FlowFold`)**, **training-free (zero-SGD) closed-form linear compression (`Seq-Ridge`)**, and **lightweight single-GPU micro-healing**. Every method outputs **100% stock HuggingFace-compatible dense checkpoints** with zero custom adapters, verified bit-exact (`0.0` logit diff) save-and-reload parity, and real GPU memory/speed gains.
 
-> **NEW — Full Non-Linear `FlowFold` Article (intuition → math → charts → qualitative audit):** [`docs/flowfold_article.md`](docs/flowfold_article.md)  
+> **NEW — Frontier `Qwen/Qwen3.5-27B` High-N (`6,536` items) Breakthrough Study (`26.9B → 18.3B / 14.8B`):** [`docs/qwen35_27b_breakthrough.md`](docs/qwen35_27b_breakthrough.md)  
+> **Full Non-Linear `FlowFold` Deep Dive (`Qwen3-4B`, intuition → math → iso-param law):** [`docs/flowfold_article.md`](docs/flowfold_article.md)  
 > **Non-Linear Research Synthesis & Design Notes:** [`docs/nonlinear_research_synthesis.md`](docs/nonlinear_research_synthesis.md)  
 > **Earlier Linear-Algebra Blog Article (Studies 1 & 2):** [`docs/blog_article.md`](docs/blog_article.md)  
 > **For AI coding agents working in this repo:** [`AGENTS.md`](AGENTS.md)  
@@ -15,7 +16,30 @@ This repository presents an open, fully reproducible research program spanning *
 
 ## Headline Results
 
-### Study 3 (NEW — Non-Linear `FlowFold`): `Qwen/Qwen3-4B-Instruct-2507` on NVIDIA T4
+### Study 4 (NEW — Frontier Scale, `6,536` Test Items): `Qwen/Qwen3.5-27B` (`26.9B → 18.3B & 14.8B`) on NVIDIA A100-80GB
+
+Scaling **FlowFold** to a **27B hybrid Gated DeltaNet + Full Attention frontier model** (`50.1 GB` BF16 — too large for any 40 GB or 32 GB GPU) and benchmarking every model across **`6,536` strictly disjoint test items + `32K` WikiText-2** (`52,288` total scored evaluations!) with **95% Wilson CIs** and **exact paired McNemar $`p`$-values**:
+
+![Qwen3.5-27B Frontier-Scale High-N Compression Frontier](results/figures/fig_q27b_1_highn_frontier.png)
+
+![Qwen3.5-27B 14.82B 2.0x Backbone Apples-to-Apples Head-to-Head](results/figures/fig_q27b_3_headtohead_14b_2x.png)
+
+| Model & Method (`Qwen/Qwen3.5-27B`, `64L`) | Total / BB | VRAM (PF tok/s) | ARC (`1,165`) 4-way / Top-1 | MMLU (`2,850`) 4-way / Top-1 | HellaSwag (`1,000`) | GSM8K (`300`) | HumanEval (`164`) | IFEval (`200`) P / I | Complex (`40`) (Loops) | Reload Diff |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Teacher (`I=17408`)** | 26.90B / 24.35B | 50.1 GB (`3481`) | **97.51%** / 97.51% | **87.16%** / 87.12% | **81.50%** | 61.0%* (0%) | **85.37%** | **81.5%** / **87.5%** | 72.5% (0) | stock |
+| **`18.34B` (`-50%` MLP, `-8.56B` params — fits 40 GB GPU!)** | | | | | | | | | | |
+| `seq_ridge` (Linear, 0 Heal) | 18.34B / 15.80B | 34.2 GB (`4539`) | 88.24% / 86.95% | 60.95% / 59.26% | 58.30% | **79.0%** (0%) | 37.20% | 31.5% / 70.5% | 60.0% (12) | stock |
+| **`flowfold` (Non-Linear, 0 Heal)** | **18.34B / 15.80B** | **34.2 GB (`4510`)** | **88.93%** / **88.93%** | **61.44%** / **61.40%** | **60.00%** | 78.3% (0.3%) | **50.61%** (`+13.4`!) | **34.5%** / **71.8%** | **67.5%** (7) | stock |
+| **`flowfold + 13m Heal` (Ours)** | **18.34B / 15.80B** | **34.2 GB (`4501`)** | **91.24%** / **91.24%** | **68.25%** / **68.21%** | **64.20%** | 75.3% (**0%**) | **53.05%** (`+15.9`!) | **53.5%** / **78.5%** | **75.0%** (**0**) | **0.0** |
+| **`14.82B` (`1.98×` BB, `-12.08B` params — fits 32 GB GPU!)** | | | | | | | | | | |
+| `seq_ridge + 15m Heal` (Linear) | 14.82B / 12.27B | 27.6 GB (`5325`) | 75.62% / 66.78% | 46.28% / 41.51% | 50.20% | 73.3% (1%) | 9.76% | 13.0% / 52.6% | 45.0% (15) | stock |
+| **`flowfold + 15m Heal` (Ours)** | **14.82B / 12.27B** | **27.6 GB (`5320`)** | **78.03%** / **77.94%** | **50.67%** / **49.89%** | **51.80%** | **77.0%** (**0%**) | **11.59%** | **20.0%** / **60.6%** | **55.0%** (12) | **0.0** |
+
+*Statistical Proof (Exact Paired McNemar across `6,496` items):* At `18.34B`, zero-heal `FlowFold` beats linear `Seq-Ridge` significantly (**`p = 1.35e-3`** pooled; **`+13.41 pts`** HumanEval **`p = 3.13e-4`**), and `FlowFold + 13m Heal` reaches **`91.24%` ARC**, **`53.05%` HumanEval**, and **`30/40 (75.0%)` Complex Suite (`0` loops, `0%` ASR, `0%` FRR)** (**`p = 4.58e-41`**). At `14.82B` (`~2.0×` smaller backbone), `FlowFold + 15m Heal` beats identical-budget `Seq-Ridge + 15m Heal` across every benchmark (**`p = 3.29e-14`** pooled; **`p = 5.85e-10`** on MMLU `n=2,850`; **`+11.16 pts`** unrestricted ARC top-1; **`2×`** Agentic tool-use `6/8` vs `3/8`). *Raw data:* [`results/qwen35_27b_*.json`](results/).
+
+---
+
+### Study 3 (Non-Linear `FlowFold` & Iso-Param Law): `Qwen/Qwen3-4B-Instruct-2507` on NVIDIA T4
 
 Going **beyond linear algebra** (Wanda, Model Folding, Sequential Ridge) by combining **Curved Empirical Fisher & $`36 \times 36`$ CKA profiling**, **Activation-Manifold Sinkhorn Optimal Transport barycenters**, **Chained Joint Non-Linear SwiGLU Block Synthesis** (zero full-model backprop!), and optional **8-minute pure-PyTorch LoRA Skew-KL micro-healing** merged cleanly back into stock dense weights (`reload_diff = 0.0`):
 

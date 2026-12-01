@@ -73,6 +73,8 @@ def count_params(model: nn.Module) -> Dict[str, int]:
             mlp += sum(p.numel() for p in layer.mlp.parameters())
         if hasattr(layer, "self_attn"):
             attn += sum(p.numel() for p in layer.self_attn.parameters())
+        if hasattr(layer, "linear_attn"):
+            attn += sum(p.numel() for p in layer.linear_attn.parameters())
     return {
         "total": total,
         "embedding": emb,
@@ -131,11 +133,59 @@ def get_position_embeddings(
     model: nn.Module,
     x: torch.Tensor,
 ) -> Tuple[Tuple[torch.Tensor, torch.Tensor], torch.Tensor]:
-    """Compute rotary position embeddings (cos, sin) and position_ids."""
+    """Compute rotary position embeddings (cos, sin) and position_ids (supports 2D RoPE and Qwen3.5 3D mRoPE)."""
     B, L, _ = x.shape
+    model_type = getattr(model.config, "model_type", "")
+    if model_type == "qwen3_5_text":
+        pos_ids = torch.arange(L, device=x.device).view(1, 1, L).expand(3, B, L)
+        pos_emb = model.model.rotary_emb(x, pos_ids)
+        return pos_emb, pos_ids
     pos_ids = torch.arange(L, device=x.device).unsqueeze(0).expand(B, L)
     pos_emb = model.model.rotary_emb(x, pos_ids)
     return pos_emb, pos_ids
+
+
+def _get_layer_attn_mask(
+    layer: nn.Module,
+    am: torch.Tensor,
+    dtype: torch.dtype,
+    device: torch.device,
+) -> Optional[torch.Tensor]:
+    """Return exact mask expected by layer: 2D/None for Gated DeltaNet linear_attention, 4D causal for full_attention."""
+    if getattr(layer, "block_type", "full_attention") == "linear_attention":
+        return am.to(device) if (am == 0).any() else None
+    return build_4d_causal_mask(am, dtype, device)
+
+
+def _run_layer_token_mixer(
+    layer: nn.Module,
+    h_in: torch.Tensor,
+    am: torch.Tensor,
+    pos_emb: Tuple[torch.Tensor, torch.Tensor],
+    pos_ids: torch.Tensor,
+    dtype: torch.dtype,
+    device: torch.device,
+) -> torch.Tensor:
+    """Run either Qwen3.5 Gated DeltaNet linear_attn or standard self_attn cleanly."""
+    if getattr(layer, "block_type", "full_attention") == "linear_attention":
+        mask_lin = am.to(device) if (am == 0).any() else None
+        out = layer.linear_attn(hidden_states=h_in, attention_mask=mask_lin)
+        return out[0] if isinstance(out, tuple) else out
+    mask4d = build_4d_causal_mask(am, dtype, device)
+    out = layer.self_attn(
+        hidden_states=h_in,
+        position_embeddings=pos_emb,
+        attention_mask=mask4d,
+        position_ids=pos_ids,
+    )
+    return out[0] if isinstance(out, tuple) else out
+
+
+def _set_layer_idx(layer: nn.Module, new_idx: int) -> None:
+    if hasattr(layer, "self_attn") and hasattr(layer.self_attn, "layer_idx"):
+        layer.self_attn.layer_idx = new_idx
+    if hasattr(layer, "linear_attn") and hasattr(layer.linear_attn, "layer_idx"):
+        layer.linear_attn.layer_idx = new_idx
 
 
 def replace_mlp_weights(
@@ -274,7 +324,7 @@ def compute_empirical_fisher_and_flow_profile(
         if device.type == "cuda"
         else 64.0
     )
-    micro_bs = 1 if total_vram_gb < 32.0 else 4
+    micro_bs = 1 if (total_vram_gb < 32.0 or n_layers >= 48) else 4
 
     for b_idx, batch in enumerate(use_batches):
         full_ids = batch["input_ids"]
@@ -846,19 +896,23 @@ def _nonlinear_synthesize_block(
 
     mlp = layer.mlp
     ln = layer.post_attention_layernorm
-    oproj = layer.self_attn.o_proj
+    oproj = layer.self_attn.o_proj if (adapt_o_proj and hasattr(layer, "self_attn")) else None
+    if oproj is None:
+        adapt_o_proj = False
 
     ln_eps = float(getattr(ln, "eps", getattr(ln, "variance_epsilon", 1e-6)))
     ln_groups = int(getattr(ln, "n_groups", 1))
+    ln_zero_centered = ("Qwen3_5" in type(ln).__name__) or ("Gemma" in type(ln).__name__)
 
     def apply_norm(xm: torch.Tensor, w_eff: torch.Tensor) -> torch.Tensor:
+        scale = (1.0 + w_eff) if ln_zero_centered else w_eff
         if ln_groups > 1:
             orig_shape = xm.shape
             g_dim = orig_shape[-1] // ln_groups
             xg = xm.view(*orig_shape[:-1], ln_groups, g_dim)
             xg = xg * torch.rsqrt(xg.pow(2).mean(-1, keepdim=True) + ln_eps)
-            return xg.view(orig_shape) * w_eff
-        return xm * torch.rsqrt(xm.pow(2).mean(-1, keepdim=True) + ln_eps) * w_eff
+            return xg.view(orig_shape) * scale
+        return xm * torch.rsqrt(xm.pow(2).mean(-1, keepdim=True) + ln_eps) * scale
 
     W_g0 = mlp.gate_proj.weight.detach().float().to(device)  # [k, d]
     W_u0 = mlp.up_proj.weight.detach().float().to(device)    # [k, d]
@@ -1207,12 +1261,12 @@ def compress_model(
             for bi in range(len(calib_batches)):
                 x = teacher_states[bi].to(device)
                 am = attn_masks_cpu[bi]
-                mask4d = build_4d_causal_mask(am, x.dtype, device)
+                lmask = _get_layer_attn_mask(t_layer, am, x.dtype, device)
                 pos_emb, pos_ids = get_position_embeddings(teacher, x)
                 out = t_layer(
                     hidden_states=x,
                     position_embeddings=pos_emb,
-                    attention_mask=mask4d,
+                    attention_mask=lmask,
                     position_ids=pos_ids,
                 )
                 if isinstance(out, tuple):
@@ -1231,12 +1285,11 @@ def compress_model(
         folded_count = t_l - old_idx  # number of dropped layers folded into this block
         # Clone ONLY this single layer on GPU, shrink it, then append shrunk layer to CPU!
         s_layer = copy.deepcopy(teacher.model.layers[old_idx]).to(device)
-        if hasattr(s_layer, "self_attn") and hasattr(s_layer.self_attn, "layer_idx"):
-            s_layer.self_attn.layer_idx = s_idx
+        _set_layer_idx(s_layer, s_idx)
         d_ff_orig = s_layer.mlp.gate_proj.weight.shape[0]
         d_model = s_layer.mlp.gate_proj.weight.shape[1]
 
-        # Run student layer's attention on current student_states -> collect X_in, Z_attn, X_mid, H_norm, sketch
+        # Run student layer's token mixer on current student_states -> collect X_in, Z_attn, X_mid, H_norm, sketch
         x_in_list: List[torch.Tensor] = []
         z_attn_list: List[torch.Tensor] = []
         x_mid_list: List[torch.Tensor] = []
@@ -1246,7 +1299,7 @@ def compress_model(
         h_sq_sum = torch.zeros(d_ff_orig, dtype=torch.float64, device=device)
         h_sketch = torch.zeros((d_ff_orig, sketch_dim), dtype=torch.float32, device=device)
 
-        need_z = (method == "flowfold") and adapt_o_proj_on_fold and (folded_count > 0)
+        need_z = (method == "flowfold") and adapt_o_proj_on_fold and (folded_count > 0) and hasattr(s_layer, "self_attn")
         z_buf: List[torch.Tensor] = []
 
         def _capture_z(mod, inp, out):
@@ -1259,18 +1312,12 @@ def compress_model(
                 x = student_states[bi].to(device)
                 am = attn_masks_cpu[bi]
                 valid = am.bool().reshape(-1).to(device)
-                mask4d = build_4d_causal_mask(am, x.dtype, device)
                 pos_emb, pos_ids = get_position_embeddings(student, x)
 
                 z_buf.clear()
                 residual = x
                 h_in = s_layer.input_layernorm(x)
-                attn_out, _ = s_layer.self_attn(
-                    hidden_states=h_in,
-                    position_embeddings=pos_emb,
-                    attention_mask=mask4d,
-                    position_ids=pos_ids,
-                )
+                attn_out = _run_layer_token_mixer(s_layer, h_in, am, pos_emb, pos_ids, x.dtype, device)
                 x_mid = residual + attn_out
 
                 # Compute full original SwiGLU hidden activations on valid tokens
@@ -1391,12 +1438,12 @@ def compress_model(
             for bi in range(len(calib_batches)):
                 x = student_states[bi].to(device)
                 am = attn_masks_cpu[bi]
-                mask4d = build_4d_causal_mask(am, x.dtype, device)
+                lmask = _get_layer_attn_mask(s_layer, am, x.dtype, device)
                 pos_emb, pos_ids = get_position_embeddings(student, x)
                 out = s_layer(
                     hidden_states=x,
                     position_embeddings=pos_emb,
-                    attention_mask=mask4d,
+                    attention_mask=lmask,
                     position_ids=pos_ids,
                 )
                 if isinstance(out, tuple):
@@ -1579,7 +1626,11 @@ def micro_heal_student(
 
     n_lora_mods = _inject_pure_lora(
         student,
-        target_names=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+        target_names=[
+            "q_proj", "k_proj", "v_proj", "o_proj",
+            "in_proj_qkv", "in_proj_z", "out_proj",
+            "gate_proj", "up_proj", "down_proj",
+        ],
         r=lora_r,
         alpha=lora_alpha,
     )

@@ -1055,21 +1055,25 @@ def eval_complex_suite(
     for item in COMPLEX_SUITE:
         msgs = [{"role": "user", "content": item["prompt"]}]
         try:
-            # K2-Horizon supports reasoning_effort='low'; Qwen3 supports enable_thinking=False
             txt = tokenizer.apply_chat_template(
-                msgs, tokenize=False, add_generation_prompt=True, reasoning_effort="low"
+                msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False
             )
-            # Close think tag cleanly so K2-Horizon writes step-by-step reasoning directly
-            # in the response body without truncating inside a multi-thousand-token think block
             if "<ifm|think_faster>" in txt:
                 txt = txt + "</ifm|think_faster>\n"
         except Exception:
             try:
                 txt = tokenizer.apply_chat_template(
-                    msgs, tokenize=False, add_generation_prompt=True
+                    msgs, tokenize=False, add_generation_prompt=True, reasoning_effort="low"
                 )
+                if "<ifm|think_faster>" in txt:
+                    txt = txt + "</ifm|think_faster>\n"
             except Exception:
-                txt = f"User: {item['prompt']}\nAssistant:"
+                try:
+                    txt = tokenizer.apply_chat_template(
+                        msgs, tokenize=False, add_generation_prompt=True
+                    )
+                except Exception:
+                    txt = f"User: {item['prompt']}\nAssistant:"
         formatted_prompts.append(txt)
 
     records = []
